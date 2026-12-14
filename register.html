@@ -274,6 +274,7 @@ fieldset.rfQ > legend + .rfHint{padding-top:2px}
 .rfCtas .rfGo:hover{color:#111111;text-decoration:underline}
 .rfCtas .rfGo:focus-visible{outline-color:#C8E85C}
 .rfCtas .rfHome{margin-top:0}
+@media (max-width:760px){.rfOpts .rfOpt.rfBoth{grid-column:1 / -1}}
 @media (max-width:760px){
   .rvPh{height:220px}
   .rfOpts,.rfOpts.c3,.rfOpts.c5{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -408,10 +409,11 @@ fieldset.rfQ > legend + .rfHint{padding-top:2px}
 <div class="trap" aria-hidden="true"><label for="hp_company">Company</label><input id="hp_company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
 
 <section class="rfSec first" aria-labelledby="rg-event"><h2 class="rfSecL" id="rg-event"><span class="m rfNo">01</span><span class="d rfSecT">THE EVENT</span></h2>
-<fieldset class="q rfQ" id="r1" data-required="true" data-err="Pick at least one event." aria-describedby="r1-err r1-hint"><legend class="rfQL"><span class="m rfQn">Q · <span class="rfReq">REQUIRED</span></span>Which are you joining?</legend><p class="rfHint" id="r1-hint">You can join both.</p>
-<div class="rfOpts c2">
+<fieldset class="q rfQ" id="r1" data-required="true" data-err="Pick at least one event." aria-describedby="r1-err r1-hint"><legend class="rfQL"><span class="m rfQn">Q · <span class="rfReq">REQUIRED</span></span>Which are you joining?</legend><p class="rfHint" id="r1-hint">Pick one, or choose Both to join the doubles and the clinic.</p>
+<div class="rfOpts c3">
 <label class="rfOpt"><input class="rfHid" type="checkbox" name="events" value="Holiday Doubles (Batch 2)"><span class="rfBox" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.4 6.4 11.6 13 4.6" fill="none" stroke="#EFE8DC" stroke-width="2" stroke-linecap="square"/></svg></span><span class="rfOptL">HOLIDAY DOUBLES</span></label>
 <label class="rfOpt"><input class="rfHid" type="checkbox" name="events" value="Holiday Clinic"><span class="rfBox" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.4 6.4 11.6 13 4.6" fill="none" stroke="#EFE8DC" stroke-width="2" stroke-linecap="square"/></svg></span><span class="rfOptL">HOLIDAY CLINIC</span></label>
+<label class="rfOpt rfBoth"><input class="rfHid" type="checkbox" name="events_both" value="Both"><span class="rfBox" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.4 6.4 11.6 13 4.6" fill="none" stroke="#EFE8DC" stroke-width="2" stroke-linecap="square"/></svg></span><span class="rfOptL">BOTH · DOUBLES + CLINIC</span></label>
 </div><p class="rfErr" id="r1-err" aria-live="polite"></p></fieldset>
 
 
@@ -549,6 +551,8 @@ fieldset.rfQ > legend + .rfHint{padding-top:2px}
   var branches = $all('.branch[data-event]', form);
   function syncBranches() {
     var ev = checkedVals('events');
+    var bothBox = form.querySelector('input[name="events_both"]');
+    if (bothBox) bothBox.checked = $all('input[name="events"]', form).every(function (i) { return i.checked; });
     branches.forEach(function (b) {
       var open = ev.indexOf(b.getAttribute('data-event')) !== -1;
       if (!open && b.classList.contains('open')) {
@@ -632,6 +636,7 @@ fieldset.rfQ > legend + .rfHint{padding-top:2px}
   requestAnimationFrame(function () { $all('.branch').forEach(function (b) { b.style.transition = ''; }); });
 
   form.addEventListener('change', function (e) {
+    if (e.target.name === 'events_both') { var on = e.target.checked; $all('input[name="events"]', form).forEach(function (i) { i.checked = on; }); syncBranches(); }
     if (e.target.name === 'events') syncBranches();
     var q = e.target.closest('.q'); if (q && q.classList.contains('invalid') && qFilled(q) && qValid(q)) clearError(q);
     saveDraft();
