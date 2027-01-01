@@ -166,6 +166,20 @@ html{scroll-behavior:smooth}
 /* FOOTER LOCKUP (traced SVG, cream on forest) */
 .ftBrand .ftLock{display:block;height:84px;width:auto;max-width:100%}
 @media (max-width:768px){.ftBrand .ftLock{height:64px}}
+
+/* NAV · four items (MEMBERSHIP added): keep them on one line on mid-size screens */
+@media (min-width:761px) and (max-width:1280px){header .tzs{gap:2px}header .tz{padding:10px 10px}header .tzL{font-size:16px;white-space:nowrap}header .tzS{white-space:nowrap;font-size:10px}}
+@media (min-width:761px) and (max-width:960px){header .brand .brandLock{width:180px}header .tzL{font-size:14px;letter-spacing:.04em}header .tz{padding:8px 7px}}
+
+/* NAV DROPDOWN · ivory panel, thin forest rules, condensed caps (Oswald, as the rest of the nav) */
+header .tzMenu{background:#F4F1E8;border:1px solid #12382E;min-width:max(100%,260px)}
+header .tzMi{color:#12382E;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,padding-left 200ms ease}
+header .tzMi + .tzMi{border-top:1px solid rgba(18,56,46,.35)}
+header .tzMi:hover,header .tzMi:focus-visible{background:#12382E;color:#F4F1E8;padding-left:22px}
+header .tzMi.on{border-left-color:#A6C94A}
+header .tzMiP{display:flex;justify-content:space-between;gap:12px}
+header .tzMiP span{opacity:.75}
+.ftTxt a.ftLink{white-space:nowrap}
 </style>
 </helmet>
 <div class="rvRoot" style="min-height:100vh">
@@ -175,9 +189,10 @@ html{scroll-behavior:smooth}
 <a class="brand" href="index.html" aria-label="DEUCE&amp;CO.PH, Biñan, Laguna, est. 2026, home"><img class="brandLock" src="img/deuceandco-logo.svg" alt="" width="220" height="50" decoding="async"></a>
 <button class="hbg" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><svg class="b" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"></path></svg><svg class="x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"></path></svg></button>
 <nav aria-label="Main" class="tzs" id="siteNav">
-<div class="tzDD"><a class="tz tzP on" href="rent-the-gear.html" aria-haspopup="true" aria-expanded="false" aria-controls="rtgMenu"><span class="tzL">RENT THE GEAR<svg class="tzChev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg></span><span class="tzS">Frames, balls, courts.</span></a><div class="tzMenu" id="rtgMenu" role="menu" aria-label="Rent the gear"><a class="tzMi" role="menuitem" href="rackets.html">RACKETS</a><a class="tzMi" role="menuitem" href="gear.html">GEAR</a><a class="tzMi on" role="menuitem" href="barkada-bundle.html" aria-current="page">BARKADA BUNDLE</a></div></div>
+<div class="tzDD"><a class="tz tzP on" href="rent-the-gear.html" aria-haspopup="true" aria-expanded="false" aria-controls="rtgMenu"><span class="tzL">RENT THE GEAR<svg class="tzChev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg></span><span class="tzS">Frames, balls, services.</span></a><div class="tzMenu" id="rtgMenu" role="menu" aria-label="Rent the gear"><a class="tzMi" role="menuitem" href="rackets.html">RACKETS</a><a class="tzMi" role="menuitem" href="gear.html">GEAR</a><a class="tzMi on" role="menuitem" href="barkada-bundle.html" aria-current="page">BARKADA BUNDLE</a><a class="tzMi tzMiP" role="menuitem" href="hitting-partner.html">HITTING PARTNER <span>FROM ₱200</span></a></div></div>
 <a class="tz" href="coaching.html"><span class="tzL">COACHING</span><span class="tzS">Learn from a coach</span></a>
 <a class="tz" href="our-story.html"><span class="tzL">OUR STORY</span><span class="tzS">Since 1999</span></a>
+<a class="tz" href="membership.html"><span class="tzL">MEMBERSHIP</span><span class="tzS">Join the barkada</span></a><a class="tz" href="court-book.html"><span class="tzL">COURT BOOK</span><span class="tzS">2027 season</span></a>
 </nav>
 <span class="hdrEnd" aria-hidden="true"></span>
 </div>
@@ -264,11 +279,11 @@ html{scroll-behavior:smooth}
 <div class="m ftLab">VISIT</div>
 <p class="ftTxt">South City Homes, Biñan, Laguna, PH</p>
 <div class="m ftLab" style="margin-top:32px">MESSAGE</div>
-<p class="ftTxt"><a href="https://www.instagram.com/deuceandco.ph/">@deuceandco.ph</a> · <a href="https://www.facebook.com/profile.php?id=61593264803515" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:deuceandcoph@gmail.com">deuceandcoph@gmail.com</a></p>
+<p class="ftTxt"><a href="https://www.instagram.com/deuceandco.ph/" target="_blank" rel="noopener">@deuceandco.ph</a> · <a href="https://www.facebook.com/profile.php?id=61593264803515" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:deuceandcoph@gmail.com">deuceandcoph@gmail.com</a></p>
 </div>
 <div>
 <div class="m ftLab">THE CLUB</div>
-<p class="ftTxt"><a class="ftLink" href="rackets.html">Rackets</a> · <a class="ftLink" href="gear.html">Gear</a> · <a class="ftLink" href="barkada-bundle.html">Barkada Bundle</a> · <a class="ftLink" href="review.html">Leave a review</a></p>
+<p class="ftTxt"><a class="ftLink" href="rackets.html">Rackets</a> · <a class="ftLink" href="gear.html">Gear</a> · <a class="ftLink" href="barkada-bundle.html">Barkada Bundle</a> · <a class="ftLink" href="hitting-partner.html">Hitting partner · from ₱200</a> · <a class="ftLink" href="coaching.html">Coaching</a> · <a class="ftLink" href="membership.html">Membership</a> · <a class="ftLink" href="court-book.html">2027 court book</a> · <a class="ftLink" href="review.html">Leave a review</a></p>
 </div>
 </div>
 <div class="ftBase"><span class="m ftLab">© 2026 DEUCE&amp;CO.PH</span></div>
