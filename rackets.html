@@ -169,6 +169,20 @@ header .tzMenu{position:static;min-width:0;margin:0 16px 14px}
 /* FOOTER LOCKUP (traced SVG, cream on forest) */
 .ftBrand .ftLock{display:block;height:84px;width:auto;max-width:100%}
 @media (max-width:768px){.ftBrand .ftLock{height:64px}}
+
+/* NAV · four items (MEMBERSHIP added): keep them on one line on mid-size screens */
+@media (min-width:761px) and (max-width:1280px){header .tzs{gap:2px}header .tz{padding:10px 10px}header .tzL{font-size:16px;white-space:nowrap}header .tzS{white-space:nowrap;font-size:10px}}
+@media (min-width:761px) and (max-width:960px){header .brand .brandLock{width:180px}header .tzL{font-size:14px;letter-spacing:.04em}header .tz{padding:8px 7px}}
+
+/* NAV DROPDOWN · ivory panel, thin forest rules, condensed caps (Oswald, as the rest of the nav) */
+header .tzMenu{background:#F4F1E8;border:1px solid #12382E;min-width:max(100%,260px)}
+header .tzMi{color:#12382E;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,padding-left 200ms ease}
+header .tzMi + .tzMi{border-top:1px solid rgba(18,56,46,.35)}
+header .tzMi:hover,header .tzMi:focus-visible{background:#12382E;color:#F4F1E8;padding-left:22px}
+header .tzMi.on{border-left-color:#A6C94A}
+header .tzMiP{display:flex;justify-content:space-between;gap:12px}
+header .tzMiP span{opacity:.75}
+.ftTxt a.ftLink{white-space:nowrap}
 </style>
 </helmet>
 <div class="rvRoot" style="min-height:100vh">
@@ -178,9 +192,10 @@ header .tzMenu{position:static;min-width:0;margin:0 16px 14px}
 <a class="brand" href="index.html" aria-label="DEUCE&amp;CO.PH, Biñan, Laguna, est. 2026, home"><img class="brandLock" src="img/deuceandco-logo.svg" alt="" width="220" height="50" decoding="async"></a>
 <button class="hbg" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><svg class="b" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"></path></svg><svg class="x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"></path></svg></button>
 <nav aria-label="Main" class="tzs" id="siteNav">
-<div class="tzDD"><a class="tz tzP on" href="rent-the-gear.html" aria-haspopup="true" aria-expanded="false" aria-controls="rtgMenu"><span class="tzL">RENT THE GEAR<svg class="tzChev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg></span><span class="tzS">Frames, balls, courts.</span></a><div class="tzMenu" id="rtgMenu" role="menu" aria-label="Rent the gear"><a class="tzMi on" role="menuitem" href="rackets.html" aria-current="page">RACKETS</a><a class="tzMi" role="menuitem" href="gear.html">GEAR</a><a class="tzMi" role="menuitem" href="barkada-bundle.html">BARKADA BUNDLE</a></div></div>
+<div class="tzDD"><a class="tz tzP on" href="rent-the-gear.html" aria-haspopup="true" aria-expanded="false" aria-controls="rtgMenu"><span class="tzL">RENT THE GEAR<svg class="tzChev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg></span><span class="tzS">Frames, balls, services.</span></a><div class="tzMenu" id="rtgMenu" role="menu" aria-label="Rent the gear"><a class="tzMi on" role="menuitem" href="rackets.html" aria-current="page">RACKETS</a><a class="tzMi" role="menuitem" href="gear.html">GEAR</a><a class="tzMi" role="menuitem" href="barkada-bundle.html">BARKADA BUNDLE</a><a class="tzMi tzMiP" role="menuitem" href="hitting-partner.html">HITTING PARTNER <span>FROM ₱200</span></a></div></div>
 <a class="tz" href="coaching.html"><span class="tzL">COACHING</span><span class="tzS">Learn from a coach</span></a>
 <a class="tz" href="our-story.html"><span class="tzL">OUR STORY</span><span class="tzS">Since 1999</span></a>
+<a class="tz" href="membership.html"><span class="tzL">MEMBERSHIP</span><span class="tzS">Join the barkada</span></a><a class="tz" href="court-book.html"><span class="tzL">COURT BOOK</span><span class="tzS">2027 season</span></a>
 </nav>
 <span class="hdrEnd" aria-hidden="true"></span>
 </div>
@@ -191,7 +206,7 @@ header .tzMenu{position:static;min-width:0;margin:0 16px 14px}
 <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px">
 <div style="display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap">
 <div>
-<span class="m" style="color:#C25B33">FULL RACKET LIST · 22 FRAMES</span>
+<span class="m" style="color:#C25B33">FULL RACKET LIST · 24 FRAMES</span>
 <h1 class="d" style="font-size:clamp(64px,10vw,160px);margin-top:14px;color:#12382E">THE RACKET LIST.</h1>
 </div>
 </div>
@@ -227,11 +242,11 @@ header .tzMenu{position:static;min-width:0;margin:0 16px 14px}
 <section id="intermediate" style="background:#E6DDCB;color:#12382E;padding:88px 0">
 <div class="wrap">
 <div class="lvl" style="border-bottom:1px solid rgba(18,56,46,0.35)">
-<div><span class="m" style="color:#C25B33">LEVEL 02 · 8 FRAMES</span><h2 class="d" style="font-size:clamp(44px,11vw,72px);margin-top:10px">INTERMEDIATE</h2></div>
+<div><span class="m" style="color:#C25B33">LEVEL 02 · 9 FRAMES</span><h2 class="d" style="font-size:clamp(44px,11vw,72px);margin-top:10px">INTERMEDIATE</h2></div>
 <div style="text-align:right"><div class="d" style="font-size:64px;color:#12382E">₱200</div><span class="m">PER DAY · CASE + 5 BALLS</span></div>
 </div>
 <div class="grid">
-<sc-for list="{{intermediate}}" as="r" hint-placeholder-count="6">
+<sc-for list="{{intermediate}}" as="r" hint-placeholder-count="7">
 <article>
 <div class="ph phTap" style="background:#EFE8DC;aspect-ratio:3/4" role="button" tabindex="0" aria-label="{{r.aria}}" onClick="{{r.open}}" onKeyDown="{{r.key}}"><img src="{{r.img}}" alt="{{r.alt}}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><span class="inqTag" aria-hidden="true">INQUIRE NOW →</span></div>
 <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(18,56,46,0.35);margin-top:12px;padding-top:10px"><span class="m">{{r.no}}</span><span class="m">₱200 / DAY</span></div>
@@ -246,11 +261,11 @@ header .tzMenu{position:static;min-width:0;margin:0 16px 14px}
 <section id="advanced" style="background:#12382E;color:#F4EEE1;padding:88px 0">
 <div class="wrap">
 <div class="lvl" style="border-bottom:1px solid rgba(239,232,220,0.4)">
-<div><span class="m" style="color:#EFE8DC">LEVEL 03 · 7 FRAMES</span><h2 class="d" style="font-size:clamp(44px,11vw,72px);margin-top:10px">ADVANCED</h2></div>
+<div><span class="m" style="color:#EFE8DC">LEVEL 03 · 8 FRAMES</span><h2 class="d" style="font-size:clamp(44px,11vw,72px);margin-top:10px">ADVANCED</h2></div>
 <div style="text-align:right"><div class="d" style="font-size:64px;color:#A9C24B">₱240</div><span class="m">PER DAY · CASE + 5 BALLS</span></div>
 </div>
 <div class="grid">
-<sc-for list="{{advanced}}" as="r" hint-placeholder-count="5">
+<sc-for list="{{advanced}}" as="r" hint-placeholder-count="7">
 <article>
 <div class="ph phTap" style="background:#EFE8DC;aspect-ratio:3/4" role="button" tabindex="0" aria-label="{{r.aria}}" onClick="{{r.open}}" onKeyDown="{{r.key}}"><img src="{{r.img}}" alt="{{r.alt}}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"><span class="inqTag" aria-hidden="true">INQUIRE NOW →</span></div>
 <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(239,232,220,0.4);margin-top:12px;padding-top:10px"><span class="m">{{r.no}}</span><span class="m">₱240 / DAY</span></div>
@@ -283,11 +298,11 @@ header .tzMenu{position:static;min-width:0;margin:0 16px 14px}
 <div class="m ftLab">VISIT</div>
 <p class="ftTxt">South City Homes, Biñan, Laguna, PH</p>
 <div class="m ftLab" style="margin-top:32px">MESSAGE</div>
-<p class="ftTxt"><a href="https://www.instagram.com/deuceandco.ph/">@deuceandco.ph</a> · <a href="https://www.facebook.com/profile.php?id=61593264803515" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:deuceandcoph@gmail.com">deuceandcoph@gmail.com</a></p>
+<p class="ftTxt"><a href="https://www.instagram.com/deuceandco.ph/" target="_blank" rel="noopener">@deuceandco.ph</a> · <a href="https://www.facebook.com/profile.php?id=61593264803515" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:deuceandcoph@gmail.com">deuceandcoph@gmail.com</a></p>
 </div>
 <div>
 <div class="m ftLab">THE CLUB</div>
-<p class="ftTxt"><a class="ftLink" href="rackets.html">Rackets</a> · <a class="ftLink" href="gear.html">Gear</a> · <a class="ftLink" href="barkada-bundle.html">Barkada Bundle</a> · <a class="ftLink" href="review.html">Leave a review</a></p>
+<p class="ftTxt"><a class="ftLink" href="rackets.html">Rackets</a> · <a class="ftLink" href="gear.html">Gear</a> · <a class="ftLink" href="barkada-bundle.html">Barkada Bundle</a> · <a class="ftLink" href="hitting-partner.html">Hitting partner · from ₱200</a> · <a class="ftLink" href="coaching.html">Coaching</a> · <a class="ftLink" href="membership.html">Membership</a> · <a class="ftLink" href="court-book.html">2027 court book</a> · <a class="ftLink" href="review.html">Leave a review</a></p>
 </div>
 </div>
 <div class="ftBase"><span class="m ftLab">© 2026 DEUCE&amp;CO.PH</span></div>
@@ -512,7 +527,8 @@ class Component extends DCLogic {
         row('I-03', 'a0d8e228f23ef388d480c6331bc229dc', 'DUNLOP BIOMIMETIC', '98 SQ IN · 312 G · 16×19', 'Closest match: Biomimetic M 3.0, 2 pts head-light.', 'Dunlop Biomimetic racket, silver, black and blue'),
         row('I-04', '59e191c7228c9b70bb3ac038d0547b98', 'PRINCE OVERTOP (SILVER / BLACK)', T, 'Overtop-hoop frame.', 'Prince racket with an overtop hoop, silver and black'),
         row('I-05', '72911e1645fd06b364d7e04d963409bc', 'PRINCE MIDPLUS (GREEN)', 'MIDPLUS · ' + T, 'Green-and-black midplus frame.', 'Prince midplus racket, green and black'),
-        row('I-06', '9929d7c38e38d4da9d0863e2ebcaca25', 'PROKENNEX GRAPH PRO (NAVY)', T, 'Classic graphite frame.', 'ProKennex Graph Pro, navy')
+        row('I-06', '9929d7c38e38d4da9d0863e2ebcaca25', 'PROKENNEX GRAPH PRO (NAVY)', T, 'Classic graphite frame.', 'ProKennex Graph Pro, navy'),
+        row('I-07', 'yonex-vcore-tour-f-red', 'YONEX VCORE TOUR F 93', '93 SQ IN · 310 G · 16×21 · 27 IN', 'Compact 93 head, 310 mm balance. Strung with Luxilon Alu Power at 54 lbs.', 'Yonex VCORE Tour F 93 racket, red and black with a white grip')
       ],
       advanced: [
         row('A-01', '3fed15a95deaa25458e19d691541768c', 'YONEX VCORE PRO 97 (310)', '97 SQ IN · 310 G · 16×19', 'Control frame, 7 pts head-light. Two in stock.', 'Two Yonex VCORE PRO 97 rackets, matte green'),
@@ -520,7 +536,8 @@ class Component extends DCLogic {
         row('A-03', 'ca3c0adf915c02b730ace87f9c6e9db5', 'PRINCE GRAPHITE OVERSIZE', '107 SQ IN · 346 G STRUNG · 16×19', 'The original graphite oversize. Leather grip.', 'Prince Graphite Oversize, dark green with a leather grip'),
         row('A-04', 'a93505e18e3851354a0a5b02bea0da9a', 'WILSON PRO MATRIX GRAPHITE CERAMIC', T, 'Vintage graphite-ceramic frame, leather grip.', 'Wilson Pro Matrix Graphite Ceramic, black with a leather grip'),
         row('A-05', 'c68b9bb075f748e46404a192412568c1', 'DUNLOP TOUR SPEC (BLACK / ORANGE)', T, 'Black-and-orange tour frame.', 'Dunlop tour racket, black and orange'),
-        row('A-06', '11fc19e08cf2c6a0e6f416d2c47bde9d', 'WILSON PRO STAFF RF97 AUTOGRAPH', '97 SQ IN · 357 G STRUNG · 16×19', 'Federer’s frame: heavy and stable, 9 pts head-light.', 'Wilson Pro Staff RF97 Autograph, black with green strings')
+        row('A-06', '11fc19e08cf2c6a0e6f416d2c47bde9d', 'WILSON PRO STAFF RF97 AUTOGRAPH', '97 SQ IN · 357 G STRUNG · 16×19', 'Federer’s frame: heavy and stable, 9 pts head-light.', 'Wilson Pro Staff RF97 Autograph, black with green strings'),
+        row('A-07', 'yonex-percept-100-green', 'YONEX PERCEPT 100 (300 G)', '100 SQ IN · 300 G · 16×19', 'Isometric head with a plush, controlled feel. Rewards full swings.', 'Yonex Percept 100 racket, olive green with a black grip')
       ]
     });
   }

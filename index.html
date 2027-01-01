@@ -15,7 +15,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=EB+Garamond:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=EB+Garamond:ital,wght@0,400;1,400&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#EFE8DC;color:#111111;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}a:hover{color:#C25B33}
@@ -97,6 +97,88 @@ a{color:inherit}a:hover{color:#C25B33}
 .rvBy{margin-top:auto;font-size:13px;opacity:0.7}
 .rvk .rvTag,.rvk .rvBy{color:#EFE8DC}
 @media (max-width:768px){.rnTrack{margin-top:40px}.sessGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rvRail{--edge:16px}.rv{flex-basis:320px;max-height:none}.sessTag{left:10px;top:9px;font-size:11px}}
+/* RALLY NOTES v3 · editorial club-news section on Deep Forest.
+   Type follows the rest of the site: Oswald caps (.d) for headings and card titles, Inter small caps (.m) for labels, Inter for quotes, Cormorant for the quote mark.
+   Gallery: cream cards, 26px radius, 16px-radius 4:3 photo, eyebrow, serif title, italic "View gallery" with a lime arc underline;
+   hover lifts the card, zooms the photo and draws a lime border. 1 / 2 / 4 columns. Reviews: equal-height snap carousel of
+   alternating cream / lime cards with an oversized quote mark, a thin progress scrollbar and dot indicators. */
+.rnSec{--bg-primary:#12382E;--bg-card-cream:#F4F1E8;--bg-card-lime:#A6C94A;--text-on-dark:#F4F1E8;--text-on-light:#12382E;
+ --muted-light:#6C8279;--muted-dark:#A7BDB4;--line-dark:rgba(244,241,232,.2);--line-light:rgba(18,56,46,.15);
+ --f-display:Oswald,'Arial Narrow',sans-serif;--f-quote:'Cormorant Garamond','EB Garamond',Georgia,serif;--f-sans:Inter,system-ui,sans-serif;
+ --ease:cubic-bezier(.16,1,.3,1);background:var(--bg-primary)!important;color:var(--text-on-dark)!important}
+/* labels use the site's small-caps label style (.m: Inter, all-small-caps, 0.14em) */
+.rnSec .rnEye,.rnSec .rnSubM,.rnSec .rnMeta,.rnSec .rvTag,.rnSec .rvBy,.rnSec .rnMore{line-height:1.3}
+/* A · masthead */
+.rnHead{text-align:center;margin:0 auto}
+.rnSec .rnEye{display:block;color:var(--bg-card-lime);font-size:15px}
+.rnSec .rnTitle{margin:14px 0 0;font-size:clamp(46px,8.6vw,124px);line-height:.92;color:var(--bg-card-lime);overflow-wrap:break-word}
+.rnLede{margin:22px auto 0;max-width:34ch;font-family:var(--f-sans);font-size:18px;line-height:1.55;color:var(--muted-dark)}
+/* section bars */
+.rnSec .rnTrack{margin-top:80px}
+.rnSubRow{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line-dark);padding-bottom:16px;margin-bottom:28px}
+.rnSec .rnSubH{margin:0;font-size:30px;line-height:1;color:var(--text-on-dark)}
+.rnSec .rnSubM{color:var(--muted-dark);font-size:13px}
+/* B · gallery cards */
+.rnSec .sessGrid.rnGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.rnSec .sess.rnCard{aspect-ratio:auto;overflow:visible;margin:0;background:var(--bg-card-cream);color:var(--text-on-light);border-radius:26px;padding:16px 16px 28px;
+ display:flex;flex-direction:column;cursor:pointer;box-shadow:0 0 0 2px transparent;transition:transform 400ms var(--ease),box-shadow 400ms var(--ease)}
+.rnSec .sess.rnCard::before,.rnSec .sess.rnCard::after{display:none}
+.rnPh{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#0E2A22}
+.rnSec .sess.rnCard .rnPh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 700ms var(--ease)}
+.rnCap{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 10px 0}
+.rnSec .rnMeta{color:var(--muted-light);font-size:13px}
+.rnSec .rnT{margin:12px 0 18px;font-size:26px;line-height:1}
+.rnMore{position:relative;margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:2px 4px 10px;font-size:15px;color:var(--text-on-light)}
+.rnMore::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:10px;border:2px solid var(--bg-card-lime);border-top:0;border-radius:0 0 50% 50% / 0 0 100% 100%;transition:transform 400ms var(--ease)}
+.rnMore > span{display:inline-block;transition:transform 400ms var(--ease)}
+.rnSec .sess.rnCard:hover,.rnSec .sess.rnCard:active,.rnSec .sess.rnCard:focus-visible{opacity:1;transform:translateY(-6px);box-shadow:0 0 0 2px var(--bg-card-lime),0 18px 36px rgba(0,0,0,.28)}
+.rnSec .sess.rnCard:hover .rnPh img,.rnSec .sess.rnCard:focus-visible .rnPh img{transform:scale(1.05)}
+.rnSec .sess.rnCard:hover .rnMore > span,.rnSec .sess.rnCard:focus-visible .rnMore > span{transform:translateX(6px)}
+.rnSec .sess.rnCard:hover .rnMore::after,.rnSec .sess.rnCard:focus-visible .rnMore::after{transform:scaleX(1.08)}
+.rnSec .sess.rnCard:focus-visible{outline:2px solid var(--text-on-dark);outline-offset:4px}
+/* C · reviews carousel */
+.rnSec .rvRail{display:flex;align-items:stretch;gap:20px;padding-bottom:22px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(166,201,74,.6) rgba(244,241,232,.12)}
+.rnSec .rvRail::-webkit-scrollbar{display:block;height:4px}
+.rnSec .rvRail::-webkit-scrollbar-track{background:rgba(244,241,232,.12);border-radius:4px;margin:0 var(--edge)}
+.rnSec .rvRail::-webkit-scrollbar-thumb{background:rgba(166,201,74,.7);border-radius:4px}
+.rnSec .rvRail:focus-visible{outline:2px solid var(--bg-card-lime);outline-offset:4px}
+.rnSec .rv{flex:0 0 390px;border:0;border-radius:26px;padding:32px 32px 28px;gap:0;display:flex;flex-direction:column;position:relative;scroll-snap-align:start}
+.rnSec .rvc{background:var(--bg-card-cream);color:var(--text-on-light)}
+.rnSec .rvk{background:var(--bg-card-lime);color:var(--text-on-light)}
+.rvMark{display:block;height:52px;margin:-8px 0 8px;font-family:var(--f-quote);font-weight:700;font-size:112px;line-height:.9;color:var(--bg-card-lime)}
+.rnSec .rvk .rvMark{color:var(--text-on-light)}
+.rnSec .rvTag{color:var(--muted-light);font-size:13px}
+.rnSec .rvk .rvTag,.rnSec .rvk .rvBy{color:var(--text-on-light);opacity:.72}
+.rnSec .rvQ{margin:14px 0 24px;font-family:var(--f-sans);font-weight:400;font-size:16px;line-height:1.6;color:var(--text-on-light)}
+.rnSec .rvBy{margin-top:auto;padding-top:16px;border-top:1px solid var(--line-light);color:var(--muted-light);opacity:1;font-size:13px}
+.rnSec .rvk .rvBy{border-top-color:rgba(18,56,46,.22)}
+.rvDots{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin-top:10px}
+.rvDot{width:32px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.rvDot::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(244,241,232,.3);transition:width 300ms var(--ease),background-color 300ms ease}
+.rvDot.on::before{width:24px;background:var(--bg-card-lime)}
+.rvDot:hover::before{background:rgba(244,241,232,.6)}
+.rvDot.on:hover::before{background:var(--bg-card-lime)}
+.rvDot:focus-visible{outline:2px solid var(--bg-card-lime);outline-offset:0;border-radius:999px}
+/* D · CTA strip */
+.rnSec .rvAsk{margin-top:56px;padding-top:28px;border-top:1px solid var(--line-dark);align-items:center}
+.rnSec .rvAskT{margin:0;font-size:19px;line-height:1.45;color:var(--text-on-dark);max-width:40ch}
+.rnSec a.rnBtn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border-color:var(--bg-card-lime);background:var(--bg-card-lime);color:var(--text-on-light);text-decoration:none;position:relative;transition:background-color 250ms ease,transform 250ms var(--ease)}
+.rnSec a.rnBtn > span{display:inline-block;transition:transform 400ms var(--ease)}
+.rnSec a.rnBtn:hover,.rnSec a.rnBtn:focus-visible{background:var(--bg-card-cream);border-color:var(--bg-card-cream);color:var(--text-on-light);text-decoration:none;transform:translateY(-2px)}
+.rnSec a.rnBtn:hover > span,.rnSec a.rnBtn:focus-visible > span{transform:translateX(5px)}
+.rnSec a.rnBtn:focus-visible{outline:2px solid var(--bg-card-lime);outline-offset:3px}
+@media (max-width:1100px){.rnSec .sessGrid.rnGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (max-width:640px){.rnSec .sessGrid.rnGrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:768px){.rnSec{padding:80px 0 88px!important}.rnSec .rnTrack{margin-top:56px}.rnLede{font-size:16px}
+ .rnSec .rv{flex-basis:300px;padding:26px 24px 24px}.rnSec .rvQ{font-size:15px}.rvMark{font-size:92px;height:44px}
+ .rnSec .rvAsk{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.rnSec *{transition:none!important}.rnSec .sess.rnCard:hover{transform:none}}
+/* event cards waiting for their photos: same card, not clickable, emblem on forest in place of the photo */
+.rnSec .rnCard.rnSoon{background:var(--bg-card-cream);color:var(--text-on-light);border-radius:26px;padding:16px 16px 28px;display:flex;flex-direction:column;margin:0}
+.rnPhSoon{display:grid;place-items:center;background:var(--bg-primary);box-shadow:inset 0 0 0 1px rgba(166,201,74,.35)}
+.rnSec .rnPhSoon img{position:static;width:64%;height:auto;object-fit:contain;opacity:.9}
+.rnSec .rnMoreSoon{color:var(--muted-light)}
+.rnSec .rnMoreSoon::after{border-color:rgba(18,56,46,.18)}
 /* SESSION GALLERIES · each tile opens a full-screen ink modal. Photos load from img/barkada-night-0N/01.jpg, 02.jpg …
    (probed in order until a file is missing, so dropping 13.jpg into a folder adds frame 13 with no code change). Row
    scrolls sideways and snaps each frame to the centre; ×, Esc or a tap off the photos closes it. No transitions. */
@@ -231,10 +313,8 @@ a{color:inherit}a:hover{color:#C25B33}
 .fxHow.fx-on .step:nth-child(2){animation-delay:100ms}.fxHow.fx-on .step:nth-child(3){animation-delay:200ms}.fxHow.fx-on .step:nth-child(4){animation-delay:300ms}
 .fxHow.fx-on .fxTail{animation:fxFade 600ms cubic-bezier(0.16,1,0.3,1) 700ms both}
 .fxCourts.fx-arm .court{clip-path:inset(100% 0 0 0)}
-.fxCourts.fx-arm #court-select{opacity:0}
 .fxCourts.fx-on .court{animation:riseClip 1000ms cubic-bezier(0.65,0,0.35,1) both}
 .fxCourts.fx-on .court:nth-child(2){animation-delay:200ms}
-.fxCourts.fx-on #court-select{animation:fxFade 600ms cubic-bezier(0.16,1,0.3,1) 800ms both}
 .fxNotes.fx-arm .fxHead,.fxNotes.fx-arm .rnTrack,.fxNotes.fx-arm .rvRail{opacity:0}
 .fxNotes.fx-on .fxHead{animation:fxFade 600ms cubic-bezier(0.16,1,0.3,1) both}
 .fxNotes.fx-on .rnTrack,.fxNotes.fx-on .rvRail{animation:fxFade 700ms cubic-bezier(0.16,1,0.3,1) both}
@@ -251,7 +331,7 @@ a{color:inherit}a:hover{color:#C25B33}
 .fxStory.fx-on .fxStoryH{animation:fxFade 700ms cubic-bezier(0.16,1,0.3,1) 600ms both}
 .fxStory.fx-on .fxStoryC{animation:fxFade 400ms cubic-bezier(0.16,1,0.3,1) 1000ms both}
 @media (prefers-reduced-motion:reduce){
-.fxCase,.fxCase *,.fxHow *,.fxCourts .court,.fxCourts #court-select,.fxNotes *,.fxStory *{animation:none !important;opacity:1 !important;clip-path:none !important;transform:none !important}
+.fxCase,.fxCase *,.fxHow *,.fxCourts .court,.fxNotes *,.fxStory *{animation:none !important;opacity:1 !important;clip-path:none !important;transform:none !important}
 }
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .step{padding:24px 24px 28px;border-left:1px solid currentColor}
@@ -500,6 +580,20 @@ html,body{overflow-x:clip}
  86%{transform:translateY(0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
  93%{transform:translateY(-2.5%)}100%{transform:translateY(0);opacity:1}}
 @media (prefers-reduced-motion:reduce){.intro{display:none!important}}
+
+/* NAV · four items (MEMBERSHIP added): keep them on one line on mid-size screens */
+@media (min-width:761px) and (max-width:1280px){header .tzs{gap:2px}header .tz{padding:10px 10px}header .tzL{font-size:16px;white-space:nowrap}header .tzS{white-space:nowrap;font-size:10px}}
+@media (min-width:761px) and (max-width:960px){header .brand .brandLock{width:180px}header .tzL{font-size:14px;letter-spacing:.04em}header .tz{padding:8px 7px}}
+
+/* NAV DROPDOWN · ivory panel, thin forest rules, condensed caps (Oswald, as the rest of the nav) */
+header .tzMenu{background:#F4F1E8;border:1px solid #12382E;min-width:max(100%,260px)}
+header .tzMi{color:#12382E;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,padding-left 200ms ease}
+header .tzMi + .tzMi{border-top:1px solid rgba(18,56,46,.35)}
+header .tzMi:hover,header .tzMi:focus-visible{background:#12382E;color:#F4F1E8;padding-left:22px}
+header .tzMi.on{border-left-color:#A6C94A}
+header .tzMiP{display:flex;justify-content:space-between;gap:12px}
+header .tzMiP span{opacity:.75}
+.ftTxt a.ftLink{white-space:nowrap}
 </style>
 </helmet>
 <div class="pg" data-ground="{{ground}}" style="min-height:100vh">
@@ -510,9 +604,10 @@ html,body{overflow-x:clip}
 <a class="brand" href="index.html" aria-label="DEUCE&amp;CO.PH, Biñan, Laguna, est. 2026, home"><img class="brandLock" src="img/deuceandco-logo.svg" alt="" width="220" height="50" decoding="async"></a>
 <button class="hbg" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu"><svg class="b" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"></path></svg><svg class="x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"></path></svg></button>
 <nav aria-label="Main" class="tzs" id="siteNav">
-<div class="tzDD"><a class="tz tzP on" href="rent-the-gear.html" aria-haspopup="true" aria-expanded="false" aria-controls="rtgMenu"><span class="tzL">RENT THE GEAR<svg class="tzChev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg></span><span class="tzS">Frames, balls, courts.</span></a><div class="tzMenu" id="rtgMenu" role="menu" aria-label="Rent the gear"><a class="tzMi" role="menuitem" href="rackets.html">RACKETS</a><a class="tzMi" role="menuitem" href="gear.html">GEAR</a><a class="tzMi" role="menuitem" href="barkada-bundle.html">BARKADA BUNDLE</a></div></div>
+<div class="tzDD"><a class="tz tzP on" href="rent-the-gear.html" aria-haspopup="true" aria-expanded="false" aria-controls="rtgMenu"><span class="tzL">RENT THE GEAR<svg class="tzChev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg></span><span class="tzS">Frames, balls, services.</span></a><div class="tzMenu" id="rtgMenu" role="menu" aria-label="Rent the gear"><a class="tzMi" role="menuitem" href="rackets.html">RACKETS</a><a class="tzMi" role="menuitem" href="gear.html">GEAR</a><a class="tzMi" role="menuitem" href="barkada-bundle.html">BARKADA BUNDLE</a><a class="tzMi tzMiP" role="menuitem" href="hitting-partner.html">HITTING PARTNER <span>FROM ₱200</span></a></div></div>
 <a class="tz" href="coaching.html"><span class="tzL">COACHING</span><span class="tzS">Learn from a coach</span></a>
 <a class="tz" href="our-story.html"><span class="tzL">OUR STORY</span><span class="tzS">Since 1999</span></a>
+<a class="tz" href="membership.html"><span class="tzL">MEMBERSHIP</span><span class="tzS">Join the barkada</span></a><a class="tz" href="court-book.html"><span class="tzL">COURT BOOK</span><span class="tzS">2027 season</span></a>
 </nav>
 <span class="hdrEnd" aria-hidden="true"></span>
 </div>
@@ -595,7 +690,7 @@ html,body{overflow-x:clip}
 <div class="tbody">
 <span class="m">LEVEL 02</span>
 <h4 class="d" style="font-size:52px;margin-top:10px">INTERMEDIATE</h4>
-<p style="margin-top:14px;font-size:16px;font-weight:600">₱200 / day · 8 frames</p>
+<p style="margin-top:14px;font-size:16px;font-weight:600">₱200 / day · 9 frames</p>
 <p style="margin-top:6px;font-size:16px;line-height:1.5">For rallying with confidence.</p>
 <a class="link tGo" href="rackets.html#intermediate">SEE INTERMEDIATE RACKETS →</a>
 </div>
@@ -608,7 +703,7 @@ html,body{overflow-x:clip}
 <div class="tbody">
 <span class="m">LEVEL 03</span>
 <h4 class="d" style="font-size:52px;margin-top:10px">ADVANCED</h4>
-<p style="margin-top:14px;font-size:16px;font-weight:600">₱240 / day · 7 frames</p>
+<p style="margin-top:14px;font-size:16px;font-weight:600">₱240 / day · 8 frames</p>
 <p style="margin-top:6px;font-size:16px;line-height:1.5">Performance-oriented frames.</p>
 <a class="link tGo" href="rackets.html#advanced">SEE ADVANCED RACKETS →</a>
 </div>
@@ -666,56 +761,27 @@ html,body{overflow-x:clip}
 <a class="court" href="https://www.google.com/maps/place/South+City+Homes+Tennis+Club/@14.320693,121.075985,18.16z/data=!4m6!3m5!1s0x3397d7304e3b6199:0x2c137b7cc63ce1aa!8m2!3d14.3205084!4d121.0776481!16s%2Fg%2F11t3g_7mzl?entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="Outdoor, South City Homes Tennis Club: view on Google Maps (opens in a new tab)"><img src="assets/ee7b11bb3c419b3a8403ddd56201afb5.jpg" alt="The outdoor court at South City Homes in daylight: the net, a floodlight pole on the left, and the blue wall painted South City Homes Tennis Club under a cloudy sky" style="object-position:22% 60%" loading="lazy"><span class="courtTag"><span class="ctL"><span class="ctK">OUTDOOR</span><span class="ctS"> · </span><span class="ctN">SOUTH CITY HOMES TENNIS CLUB</span></span><span class="courtGo">VIEW MAPS →</span></span></a>
 <a class="court" href="https://www.google.com/maps/place/South+City+Homes+Recreation+Center/@14.3238242,121.06908,17z/data=!4m10!1m2!2m1!1sSouth+City+Homes+recreational+center!3m6!1s0x3397d7f22064cd75:0x10a24f387414439f!8m2!3d14.3238242!4d121.0738436!15sCiRTb3V0aCBDaXR5IEhvbWVzIHJlY3JlYXRpb25hbCBjZW50ZXKSAQ5zcG9ydHNfY29tcGxleOABAA!16s%2Fg%2F11l38pytgs?entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="Indoor, South City Homes Recreation Center: view on Google Maps (opens in a new tab)"><img src="assets/63e5167771b680f36467867fc848113c.jpg" alt="The indoor clay courts under the roof trusses, two nets, a COURT 1 sign and a large teal tennis ball painted on the back wall" style="object-position:50% 50%" loading="lazy"><span class="courtTag"><span class="ctL"><span class="ctK">INDOOR</span><span class="ctS"> · </span><span class="ctN">SOUTH CITY HOMES RECREATION CENTER</span></span><span class="courtGo">VIEW MAPS →</span></span></a>
 </div>
-<div id="court-select" class="csel">
-<div class="wrap" style="padding-top:28px;padding-bottom:40px">
-<p style="font-size:19px;line-height:1.45;max-width:56ch">Courts at South City Homes. Select your date and we’ll confirm.</p>
-<p style="font-size:19px;line-height:1.45;max-width:56ch;margin-top:12px">Outside Biñan? Delivery is shouldered by the renter — we’ll <span style="color:#C25B33">quote it in the DM</span>.</p>
-<a class="link" href="#court-select" onClick="{{ tapCta }}" style="margin-top:36px">SELECT YOUR DATE →</a>
-<sc-if value="{{ courtOpen }}" hint-placeholder-val="{{ false }}">
-<div class="cselPanel">
-<div class="cselTabs" role="tablist" aria-label="Court"><sc-for list="{{ courtOpts }}" as="o" hint-placeholder-count="2"><button type="button" role="tab" class="{{ o.cls }}" aria-selected="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div>
-<div class="cselGrid">
-<div class="cselField"><label class="m cselLab" for="cs-date">DATE</label>
-<input id="cs-date" class="cselIn" type="date" min="{{ today }}" value="{{ date }}" onChange="{{ onDate }}"></div>
-<div class="cselField"><label class="m cselLab" for="cs-time">START TIME</label>
-<select id="cs-time" class="cselIn" value="{{ time }}" onChange="{{ onTime }}"><sc-for list="{{ times }}" as="t" hint-placeholder-count="6"><option value="{{ t }}">{{ t }}</option></sc-for></select></div>
-<div class="cselField"><span class="m cselLab">DURATION</span>
-<div class="seg" role="group" aria-label="Duration"><sc-for list="{{ hourOpts }}" as="o" hint-placeholder-count="3"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div>
-<div class="cselField"><span class="m cselLab">LIGHTING</span>
-<div class="seg" role="group" aria-label="Lighting"><sc-for list="{{ lightOpts }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div>
-</div>
-<div class="cselTotal"><span class="m">TOTAL</span><span class="d" style="font-size:44px">{{ totalLabel }}</span><span class="m" style="font-size:13px">{{ totalNote }}</span></div>
-<span class="m cselLab" style="display:block;margin-top:28px">YOUR MESSAGE</span>
-<p class="cselMsg" aria-live="polite">{{ message }}</p>
-<div class="cselActs">
-<button type="button" class="cselBtn" onClick="{{ copyMsg }}">{{ copyLabel }}</button>
-<a class="cselBtn" href="{{ fbHref }}" target="_blank" rel="noopener" onClick="{{ copyQuiet }}">SEND VIA MESSENGER →</a>
-<a class="cselBtn" href="https://ig.me/m/deuceandco.ph" target="_blank" rel="noopener" onClick="{{ copyQuiet }}">SEND VIA INSTAGRAM →</a>
-</div>
-<p style="margin-top:12px;font-size:14px;line-height:1.5">Messenger opens with your message filled in. Both buttons also copy it, so you can paste it if it doesn’t appear.</p>
-</div>
-</sc-if>
-</div>
-</div>
 </section>
 
 <!-- MODULE 4 · THE COMMUNITY -->
-<section aria-label="Rally notes" class="cs fxNotes {{notesFx}}" data-bg="#EFE8DC" style="padding:104px 0 112px">
+<section id="rally-notes" aria-label="Rally notes" class="rnSec fxNotes {{notesFx}}" data-bg="#1F4A3D" style="background:#12382E;color:#F4EEE1;padding:104px 0 112px">
 <div class="wrap">
-<div class="fxHead" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;border-bottom:1px solid currentColor;padding-bottom:18px">
-<h2 class="d" style="font-size:clamp(56px,7vw,104px)">RALLY NOTES</h2>
-<span class="m">ISSUE 01 · BIÑAN, LAGUNA</span>
+<div class="fxHead rnHead">
+<span class="m rnEye">ISSUE 01 · BIÑAN, LAGUNA</span>
+<h2 class="d rnTitle">2026 RALLY NOTES &amp; EVENTS</h2>
+<p class="rnLede">Photos from our 2026 sessions and events, and what players say after the last ball.</p>
 </div>
 <div class="rnTrack">
-<h3 class="d rnSubH">RECENT SESSIONS</h3>
-<div class="sessGrid"><figure class="sess" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the Coaching Clinic 01 gallery" onClick="{{ galOpen4 }}" onKeyDown="{{ galKey4 }}"><img src="assets/c795cefd1afeeba3c23068e5865aa654.jpg" alt="Coaching Clinic 01: the coach with two players at the net, rackets in hand, under the floodlights" loading="lazy"><span class="m sessTag">COACHING CLINIC · 01</span><span class="m sessGo" aria-hidden="true">VIEW GALLERY →</span></figure><figure class="sess" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the Barkada Night 01 gallery" onClick="{{ galOpen1 }}" onKeyDown="{{ galKey1 }}"><img src="assets/9c7b01f61e50817b59cb8525415298a7.jpg" alt="Barkada Night 01: friends laughing at the net on a lit court at night" loading="lazy"><span class="m sessTag">BARKADA NIGHT · 01</span><span class="m sessGo" aria-hidden="true">VIEW GALLERY →</span></figure><figure class="sess" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the Rally Session 01 gallery" onClick="{{ galOpen2 }}" onKeyDown="{{ galKey2 }}"><img src="assets/76c23e65caffa6995d577c1f19b397d7.jpg" alt="Rally Session 01: player smiling mid-dive for a wide forehand on the indoor clay court" loading="lazy"><span class="m sessTag">RALLY SESSION · 01</span><span class="m sessGo" aria-hidden="true">VIEW GALLERY →</span></figure><figure class="sess" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the Barkada Night 03 gallery" onClick="{{ galOpen3 }}" onKeyDown="{{ galKey3 }}"><img src="assets/8235bfdb4a4ff0687d345df50224bfb8.jpg" alt="Barkada Night 03: the group posing at the net under the lights" loading="lazy"><span class="m sessTag">BARKADA NIGHT · 03</span><span class="m sessGo" aria-hidden="true">VIEW GALLERY →</span></figure></div>
+<div class="rnSubRow"><h3 class="d rnSubH">SESSIONS &amp; EVENTS</h3><span class="m rnSubM">TAP A CARD TO OPEN THE GALLERY</span></div>
+<div class="sessGrid rnGrid"><figure class="sess rnCard" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the 2nd Jingle Ball: Holiday Clinic and Holiday Doubles gallery" onClick="{{ galOpen6 }}" onKeyDown="{{ galKey6 }}"><div class="rnPh"><img src="img/jingle-ball-02/10.jpg" alt="2nd Jingle Ball: four players smiling at the net with their rackets, indoor court at Mt. Malarayat" loading="lazy" style="object-position:50% 40%"></div><figcaption class="rnCap"><span class="m rnMeta">SUN 20 DEC 2026 · 20 PHOTOS</span><span class="d rnT">2ND JINGLE BALL: HOLIDAY CLINIC AND HOLIDAY DOUBLES</span><span class="m rnMore">VIEW GALLERY <span aria-hidden="true">→</span></span></figcaption></figure><figure class="sess rnCard" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the 1st Jingle Ball: Holiday Doubles gallery" onClick="{{ galOpen5 }}" onKeyDown="{{ galKey5 }}"><div class="rnPh"><img src="img/jingle-ball-01/20.jpg" alt="1st Jingle Ball: players laughing together on the lawn at Mt. Malarayat, mountains behind" loading="lazy" style="object-position:50% 70%"></div><figcaption class="rnCap"><span class="m rnMeta">SAT 12 DEC 2026 · 20 PHOTOS</span><span class="d rnT">1ST JINGLE BALL: HOLIDAY DOUBLES</span><span class="m rnMore">VIEW GALLERY <span aria-hidden="true">→</span></span></figcaption></figure><figure class="sess rnCard" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the 2-Day Coaching Clinic with Head Coach James gallery" onClick="{{ galOpen4 }}" onKeyDown="{{ galKey4 }}"><div class="rnPh"><img src="assets/c795cefd1afeeba3c23068e5865aa654.jpg" alt="2-Day Coaching Clinic: Head Coach James with two players at the net, rackets in hand, under the floodlights" loading="lazy"></div><figcaption class="rnCap"><span class="m rnMeta">27–28 OCT 2026 · 20 PHOTOS</span><span class="d rnT">2-DAY COACHING CLINIC WITH HEAD COACH JAMES</span><span class="m rnMore">VIEW GALLERY <span aria-hidden="true">→</span></span></figcaption></figure><figure class="sess rnCard" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open the Barkada Night 01 gallery" onClick="{{ galOpen1 }}" onKeyDown="{{ galKey1 }}"><div class="rnPh"><img src="assets/9c7b01f61e50817b59cb8525415298a7.jpg" alt="Barkada Night 01: friends laughing at the net on a lit court at night" loading="lazy"></div><figcaption class="rnCap"><span class="m rnMeta">24 AUG 2026 · 18 PHOTOS</span><span class="d rnT">BARKADA NIGHT 01</span><span class="m rnMore">VIEW GALLERY <span aria-hidden="true">→</span></span></figcaption></figure></div>
 </div>
 <div class="rnTrack">
-<h3 class="d rnSubH">WHAT PLAYERS SAY</h3>
+<div class="rnSubRow"><h3 class="d rnSubH">WHAT PLAYERS SAY</h3><span class="m rnSubM">SWIPE FOR MORE →</span></div>
 </div>
 </div>
-<div class="rvRail" role="region" aria-label="Player reviews, scroll sideways" tabindex="0"><article class="rv rvc"><span class="m rvTag">REVIEW · 01</span><p class="rvQ">“Great tennis session with Deuce &amp; Co.! From beginner to advanced, they’ve got the perfect equipment for every level. The crew is super friendly and it’s a wonderful community to connect with new players. Definitely coming back for another round!</p><span class="m rvBy">CHRISTIA REA · BULACAN</span></article><article class="rv rvk"><span class="m rvTag">REVIEW · 02</span><p class="rvQ">“Been playing tennis for about 3 weeks now and I’m actually enjoying it so much! Still learning and getting the hang of it, but it’s been really fun so far. Also really thankful to deuceandco.ph for helping me get into tennis and making it easy for me to start. The racket and balls I rented were good too, so no complaints hehehehe.</p><span class="m rvBy">JOSHUA · CAVITE</span></article><article class="rv rvc"><span class="m rvTag">REVIEW · 03</span><p class="rvQ">“Met with some friends I haven’t talked to in years, played a couple rounds and it felt like I was just talking with them yesterday. Can’t recommend the service enough. Rackets are also high quality and feel well maintained.</p><span class="m rvBy">KEINO · BIÑAN</span></article><article class="rv rvk"><span class="m rvTag">REVIEW · 04</span><p class="rvQ">“Feels like no time passed after playing with highschool classmates after so many years, thankful to the owners for affordable and well maintained equipments. Also had fun playing with the owners for hours either rallying or scored games. Highly recommended especially for beginners like us!</p><span class="m rvBy">WAYNE · BIÑAN</span></article><article class="rv rvc"><span class="m rvTag">REVIEW · 05</span><p class="rvQ">“Thank you Deuce&amp;Co for the opportunity. Might be able to discover new skill for Tennis.</p><span class="m rvBy">DEXTER · QC</span></article><article class="rv rvk"><span class="m rvTag">REVIEW · 06</span><p class="rvQ">“I loveee deuceandco.ph!! They are truly a one-stop shop for tennis. It’s soo easy to rent a racket, book a court, and even learn how to play from the owners. So much passion for a business. More power!</p><span class="m rvBy">RICHEART · LAS PIÑAS</span></article><article class="rv rvc"><span class="m rvTag">REVIEW · 07</span><p class="rvQ">“My tennis experience so far has been both fun and rewarding. I started by joining a one-day tennis clinic, where I learned the fundamentals of forehand and backhand strokes. Over the past few days, I’ve also participated in fun matches, which allowed me to apply what I learned, gain confidence, and experience the game in a more competitive yet enjoyable setting.</p><span class="m rvBy">@gggabb6</span></article><article class="rv rvk"><span class="m rvTag">REVIEW · 08</span><p class="rvQ">“Great for anyone who wants to start playing tennis. All the equipment you need is available, and I was able to rent tennis balls to practice my serves, which was really convenient. The community is also welcoming, especially if you’re looking for other people to play with. I highly recommend! &lt;3</p><span class="m rvBy">JANA · CARMONA</span></article><article class="rv rvc"><span class="m rvTag">REVIEW · 09</span><p class="rvQ">“you’re gonna love tennis after playing with Deuce&amp;Co. started with fun rallies, ended up wanting to play often, learn more about techniques &amp; equipment, and meet new people.</p><span class="m rvBy">SHAN · BIÑAN</span></article><article class="rv rvk"><span class="m rvTag">REVIEW · 10</span><p class="rvQ">“For now it’s perfect, can’t wait to come again</p><span class="m rvBy">ADRIEN · FRANCE</span></article></div>
-<div class="wrap rvAsk"><p class="rvAskT">Played with us? Tell us how it went. Takes about a minute.</p><a class="cta" href="review.html">LEAVE A REVIEW →</a></div>
+<div class="rvRail" role="region" aria-label="Player reviews, scroll sideways" tabindex="0"><article class="rv rvc"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 01</span><p class="rvQ">Great tennis session with Deuce &amp; Co.! From beginner to advanced, they’ve got the perfect equipment for every level. The crew is super friendly and it’s a wonderful community to connect with new players. Definitely coming back for another round!</p><span class="m rvBy">CHRISTIA REA · BULACAN</span></article><article class="rv rvk"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 02</span><p class="rvQ">Been playing tennis for about 3 weeks now and I’m actually enjoying it so much! Still learning and getting the hang of it, but it’s been really fun so far. Also really thankful to deuceandco.ph for helping me get into tennis and making it easy for me to start. The racket and balls I rented were good too, so no complaints hehehehe.</p><span class="m rvBy">JOSHUA · CAVITE</span></article><article class="rv rvc"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 03</span><p class="rvQ">Met with some friends I haven’t talked to in years, played a couple rounds and it felt like I was just talking with them yesterday. Can’t recommend the service enough. Rackets are also high quality and feel well maintained.</p><span class="m rvBy">KEINO · BIÑAN</span></article><article class="rv rvk"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 04</span><p class="rvQ">Feels like no time passed after playing with highschool classmates after so many years, thankful to the owners for affordable and well maintained equipments. Also had fun playing with the owners for hours either rallying or scored games. Highly recommended especially for beginners like us!</p><span class="m rvBy">WAYNE · BIÑAN</span></article><article class="rv rvc"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 05</span><p class="rvQ">Thank you Deuce&amp;Co for the opportunity. Might be able to discover new skill for Tennis.</p><span class="m rvBy">DEXTER · QC</span></article><article class="rv rvk"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 06</span><p class="rvQ">I loveee deuceandco.ph!! They are truly a one-stop shop for tennis. It’s soo easy to rent a racket, book a court, and even learn how to play from the owners. So much passion for a business. More power!</p><span class="m rvBy">RICHEART · LAS PIÑAS</span></article><article class="rv rvc"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 07</span><p class="rvQ">My tennis experience so far has been both fun and rewarding. I started by joining a one-day tennis clinic, where I learned the fundamentals of forehand and backhand strokes. Over the past few days, I’ve also participated in fun matches, which allowed me to apply what I learned, gain confidence, and experience the game in a more competitive yet enjoyable setting.</p><span class="m rvBy">@gggabb6</span></article><article class="rv rvk"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 08</span><p class="rvQ">Great for anyone who wants to start playing tennis. All the equipment you need is available, and I was able to rent tennis balls to practice my serves, which was really convenient. The community is also welcoming, especially if you’re looking for other people to play with. I highly recommend! &lt;3</p><span class="m rvBy">JANA · CARMONA</span></article><article class="rv rvc"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 09</span><p class="rvQ">you’re gonna love tennis after playing with Deuce&amp;Co. started with fun rallies, ended up wanting to play often, learn more about techniques &amp; equipment, and meet new people.</p><span class="m rvBy">SHAN · BIÑAN</span></article><article class="rv rvk"><span class="rvMark" aria-hidden="true">“</span><span class="m rvTag">REVIEW · 10</span><p class="rvQ">For now it’s perfect, can’t wait to come again</p><span class="m rvBy">ADRIEN · FRANCE</span></article></div>
+<div class="wrap"><div class="rvDots" aria-label="Reviews"><button type="button" class="rvDot on" data-rv="0" aria-label="Go to review 1"></button><button type="button" class="rvDot" data-rv="1" aria-label="Go to review 2"></button><button type="button" class="rvDot" data-rv="2" aria-label="Go to review 3"></button><button type="button" class="rvDot" data-rv="3" aria-label="Go to review 4"></button><button type="button" class="rvDot" data-rv="4" aria-label="Go to review 5"></button><button type="button" class="rvDot" data-rv="5" aria-label="Go to review 6"></button><button type="button" class="rvDot" data-rv="6" aria-label="Go to review 7"></button><button type="button" class="rvDot" data-rv="7" aria-label="Go to review 8"></button><button type="button" class="rvDot" data-rv="8" aria-label="Go to review 9"></button><button type="button" class="rvDot" data-rv="9" aria-label="Go to review 10"></button></div></div>
+<div class="wrap rvAsk"><p class="rvAskT">Played with us? Tell us how it went. Takes about a minute.</p><a class="cta rnBtn" href="review.html">LEAVE A REVIEW <span aria-hidden="true">→</span></a></div>
 </section>
 
 <!-- MODULE 5 · THE STORY -->
@@ -742,11 +808,11 @@ html,body{overflow-x:clip}
 <div class="m ftLab">VISIT</div>
 <p class="ftTxt">South City Homes, Biñan, Laguna, PH</p>
 <div class="m ftLab" style="margin-top:32px">MESSAGE</div>
-<p class="ftTxt"><a href="https://www.instagram.com/deuceandco.ph/">@deuceandco.ph</a> · <a href="https://www.facebook.com/profile.php?id=61593264803515" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:deuceandcoph@gmail.com">deuceandcoph@gmail.com</a></p>
+<p class="ftTxt"><a href="https://www.instagram.com/deuceandco.ph/" target="_blank" rel="noopener">@deuceandco.ph</a> · <a href="https://www.facebook.com/profile.php?id=61593264803515" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:deuceandcoph@gmail.com">deuceandcoph@gmail.com</a></p>
 </div>
 <div>
 <div class="m ftLab">THE CLUB</div>
-<p class="ftTxt"><a class="ftLink" href="rackets.html">Rackets</a> · <a class="ftLink" href="gear.html">Gear</a> · <a class="ftLink" href="barkada-bundle.html">Barkada Bundle</a> · <a class="ftLink" href="review.html">Leave a review</a></p>
+<p class="ftTxt"><a class="ftLink" href="rackets.html">Rackets</a> · <a class="ftLink" href="gear.html">Gear</a> · <a class="ftLink" href="barkada-bundle.html">Barkada Bundle</a> · <a class="ftLink" href="hitting-partner.html">Hitting partner · from ₱200</a> · <a class="ftLink" href="coaching.html">Coaching</a> · <a class="ftLink" href="membership.html">Membership</a> · <a class="ftLink" href="court-book.html">2027 court book</a> · <a class="ftLink" href="review.html">Leave a review</a></p>
 </div>
 </div>
 <div class="ftBase"><span class="m ftLab">© 2026 DEUCE&amp;CO.PH</span></div>
@@ -822,7 +888,7 @@ class Component extends DCLogic {
   // SESSION GALLERY. Probes img/barkada-night-0N/01.jpg, 02.jpg … in order and stops at the first missing file.
   _galOpen(n) {
     const base = (this.props.galleryBase ?? 'img/').replace(/\/?$/, '/');
-    const DIRS = { 1: 'barkada-night-01', 2: 'barkada-night-02', 3: 'barkada-night-03', 4: 'coaching-clinic-01' };
+    const DIRS = { 1: 'barkada-night-01', 2: 'barkada-night-02', 3: 'barkada-night-03', 4: 'coaching-clinic-01', 5: 'jingle-ball-01', 6: 'jingle-ball-02' };
     const dir = base + (DIRS[n] || 'barkada-night-' + String(n).padStart(2, '0')) + '/';
     const token = (this._galTok = (this._galTok || 0) + 1);
     this._galFrom = document.activeElement;
@@ -882,15 +948,15 @@ class Component extends DCLogic {
   }
   _gal() {
     const st = this.state || {}, n = st.gal;
-    const S = { 1: ['BARKADA NIGHT · 01 · SOUTH CITY HOMES', 'MON 24 AUG 2026'], 2: ['RALLY SESSION · 01 · SOUTH CITY HOMES', 'SUN 27 SEP 2026'], 3: ['BARKADA NIGHT · 03 · SOUTH CITY HOMES', 'FRI 9 OCT 2026'], 4: ['COACHING CLINIC · 01 · SOUTH CITY HOMES', 'TUE 27 – WED 28 OCT 2026'] };
+    const S = { 1: ['BARKADA NIGHT · 01 · SOUTH CITY HOMES', 'MON 24 AUG 2026'], 2: ['RALLY SESSION · 01 · SOUTH CITY HOMES', 'SUN 27 SEP 2026'], 3: ['BARKADA NIGHT · 03 · SOUTH CITY HOMES', 'FRI 9 OCT 2026'], 4: ['2-DAY COACHING CLINIC · HEAD COACH JAMES · SOUTH CITY HOMES', 'TUE 27 – WED 28 OCT 2026'], 5: ['1ST JINGLE BALL · HOLIDAY DOUBLES · MT. MALARAYAT GOLF & COUNTRY CLUB', 'SAT 12 DEC 2026'], 6: ['2ND JINGLE BALL · HOLIDAY CLINIC & HOLIDAY DOUBLES · MT. MALARAYAT GOLF & COUNTRY CLUB', 'SUN 20 DEC 2026'] };
     const v = {};
-    [1, 2, 3, 4].forEach((k) => { v['galOpen' + k] = () => this._galOpen(k); v['galKey' + k] = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._galOpen(k); } }; });
+    [1, 2, 3, 4, 5, 6].forEach((k) => { v['galOpen' + k] = () => this._galOpen(k); v['galKey' + k] = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._galOpen(k); } }; });
     if (!n) return Object.assign(v, { galOpen: false });
     const list = st.galList, loading = !list, cnt = list ? list.length : 0;
     return Object.assign(v, {
       galOpen: true, galLabel: S[n][0], galDate: S[n][1], galLoading: loading, galEmpty: !loading && cnt === 0, galHas: cnt > 0,
       galCount: loading ? '' : cnt + (cnt === 1 ? ' FRAME' : ' FRAMES'),
-      galPhotos: (list || []).map((f, i) => ({ src: f.src, w: String(f.w), h: String(f.h), num: 'FRAME ' + String(i + 1).padStart(2, '0'), alt: (n === 2 ? 'Rally Session 01' : n === 4 ? 'Coaching Clinic 01' : 'Barkada Night ' + String(n).padStart(2, '0')) + ', frame ' + (i + 1) })),
+      galPhotos: (list || []).map((f, i) => ({ src: f.src, w: String(f.w), h: String(f.h), num: 'FRAME ' + String(i + 1).padStart(2, '0'), alt: (n === 2 ? 'Rally Session 01' : n === 4 ? '2-Day Coaching Clinic with Head Coach James' : n === 5 ? '1st Jingle Ball: Holiday Doubles at Mt. Malarayat' : n === 6 ? '2nd Jingle Ball: Holiday Clinic and Holiday Doubles at Mt. Malarayat' : 'Barkada Night ' + String(n).padStart(2, '0')) + ', frame ' + (i + 1) })),
       galClose: () => this._galClose(),
       galBack: (e) => { if (this._galMoved) { this._galMoved = false; return; } if (!e.target.closest('.galFr')) this._galClose(); }
     });
@@ -1013,53 +1079,6 @@ class Component extends DCLogic {
     if (this._onResize) window.removeEventListener('resize', this._onResize);
     if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
   }
-  // COURT SELECTOR. Rates come from the "Court rates" tweaks; 0 means not set, and the total reads "to be confirmed".
-  _court() {
-    const st = this.state || {};
-    const pad = (n) => String(n).padStart(2, '0');
-    const d0 = new Date(), today = d0.getFullYear() + '-' + pad(d0.getMonth() + 1) + '-' + pad(d0.getDate());
-    const times = [];
-    for (let h = 6; h <= 21; h++) times.push((h % 12 || 12) + ':00 ' + (h < 12 ? 'AM' : 'PM'));
-    const court = st.court || 'outdoor', hours = st.hours || 1, lights = !!st.lights, time = st.time || '6:00 PM', date = st.date || '';
-    // Outdoor: one hourly rate for daytime, another with lights. Indoor has no rate yet, so its total stays "to be confirmed".
-    const rate = court === 'outdoor' ? (+(lights ? (this.props.rateOutdoorLights ?? 350) : (this.props.rateOutdoor ?? 150)) || 0) : (+(this.props.rateIndoor ?? 0) || 0);
-    const known = rate > 0;
-    const total = known ? hours * rate : 0;
-    const fmt = (n) => n.toLocaleString('en-PH');
-    const names = { outdoor: 'outdoor shellcourt', indoor: 'indoor recreation center' };
-    let dateTxt = '[pick a date]';
-    if (date) { const [y, m, dd] = date.split('-').map(Number); dateTxt = new Date(y, m - 1, dd).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
-    const message = 'Hi Deuce&Co. — I’d like to reserve the ' + names[court] + ' on ' + dateTxt + ', starting ' + time + ', for ' + hours + (hours === 1 ? ' hour' : ' hours') + ', ' + (lights ? 'with lights' : 'without lights') + '. ' + (known ? 'Total is ₱' + fmt(total) + '. ' : 'Total to be confirmed. ') + 'Is it available?';
-    const seg = (opts, cur, key) => opts.map(([v, label]) => ({ label, on: String(v === cur), cls: v === cur ? 'on' : '', pick: () => this.setState({ [key]: v }) }));
-    const copy = (quiet) => {
-      const done = () => { if (!quiet) { this.setState({ copied: true }); clearTimeout(this._cpT); this._cpT = setTimeout(() => this.setState({ copied: false }), 2400); } };
-      const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = message; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); } catch (e) {} };
-      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(message).then(done, fallback); else fallback(); } catch (e) { fallback(); }
-    };
-    const open = (c) => (e) => {
-      if (e && e.preventDefault) e.preventDefault();
-      this.setState(c ? { courtOpen: true, court: c } : { courtOpen: true }, () => {
-        const el = document.getElementById('court-select');
-        const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (el) el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
-      });
-    };
-    const fb = (this.props.messengerUrl ?? '').trim();
-    return {
-      courtOpen: !!st.courtOpen, today, date, time, times,
-      courtOpts: seg([['outdoor', 'OUTDOOR SHELLCOURT'], ['indoor', 'INDOOR RECREATION CENTER']], court, 'court'),
-      hourOpts: seg([[1, '1 HR'], [2, '2 HR'], [3, '3 HR']], hours, 'hours'),
-      lightOpts: seg([[false, 'DAYTIME'], [true, 'WITH LIGHTS']], lights, 'lights'),
-      onDate: (e) => this.setState({ date: e.target.value }),
-      onTime: (e) => this.setState({ time: e.target.value }),
-      totalLabel: known ? '₱' + fmt(total) : '₱ —',
-      totalNote: known ? hours + ' HR × ₱' + fmt(rate) + '/HR' + (lights ? ' · WITH LIGHTS' : ' · DAYTIME') : 'RATE TO BE CONFIRMED',
-      message, copyLabel: st.copied ? 'COPIED ✓' : 'COPY MESSAGE →',
-      copyMsg: () => copy(false), copyQuiet: () => copy(true),
-      fbHref: fb || ('https://m.me/61593264803515?text=' + encodeURIComponent(message)),
-      tapCta: open(null)
-    };
-  }
   renderVals() {
     const plain = (this.props.levelWells ?? 'color wells') === 'plain off-white';
     const p = (this.state && this.state.p) || 0;
@@ -1068,8 +1087,8 @@ class Component extends DCLogic {
     const st0 = this.state || {};
     const bfFx = cls(st0.bfFx), blFx = cls(st0.blFx), caseFx = cls(st0.caseFx), howFx = cls(st0.howFx), courtsFx = cls(st0.courtsFx), notesFx = cls(st0.notesFx), storyFx = cls(st0.storyFx);
     return plain
-      ? { ...this._court(), ...this._gal(), p, ground, bfFx, blFx, caseFx, howFx, courtsFx, notesFx, storyFx, w1: 'transparent', c1: '#C8E85C', w2: 'transparent', c2: 'currentColor', w3: 'transparent', c3: '#C25B33', s1: 'var(--gbg, #EFE8DC)', s2: 'var(--gbg, #EFE8DC)', s3: 'var(--gbg, #EFE8DC)' }
-      : { ...this._court(), ...this._gal(), p, ground, bfFx, blFx, caseFx, howFx, courtsFx, notesFx, storyFx, w1: '#1F4A3D', c1: '#C8E85C', w2: '#C25B33', c2: '#EFE8DC', w3: '#111111', c3: '#C25B33', s1: '#1F4A3D', s2: '#C25B33', s3: '#111111' };
+      ? { ...this._gal(), p, ground, bfFx, blFx, caseFx, howFx, courtsFx, notesFx, storyFx, w1: 'transparent', c1: '#C8E85C', w2: 'transparent', c2: 'currentColor', w3: 'transparent', c3: '#C25B33', s1: 'var(--gbg, #EFE8DC)', s2: 'var(--gbg, #EFE8DC)', s3: 'var(--gbg, #EFE8DC)' }
+      : { ...this._gal(), p, ground, bfFx, blFx, caseFx, howFx, courtsFx, notesFx, storyFx, w1: '#1F4A3D', c1: '#C8E85C', w2: '#C25B33', c2: '#EFE8DC', w3: '#111111', c3: '#C25B33', s1: '#1F4A3D', s2: '#C25B33', s3: '#111111' };
   }
 }
 </script>
@@ -1086,6 +1105,51 @@ class Component extends DCLogic {
   el.addEventListener('animationend', function (e) { if (e.target === el) done(); });
   el.addEventListener('click', done);
   setTimeout(done, 3600);   // safety net: never trap anyone behind the intro
+})();
+</script>
+<script>
+/* Rally Notes · review dots: delegated so they keep working if the section re-renders. */
+(function () {
+  function rail() { return document.querySelector('.rnSec .rvRail'); }
+  function cards(r) { return Array.prototype.slice.call(r.querySelectorAll('.rv')); }
+  function mark() {
+    var r = rail(); if (!r) return;
+    var cs = cards(r), x = r.scrollLeft, best = 0, d = Infinity;
+    var edge = parseFloat(getComputedStyle(r).paddingLeft) || 0;
+    cs.forEach(function (c, i) { var dd = Math.abs(c.offsetLeft - edge - x); if (dd < d) { d = dd; best = i; } });
+    if (x + r.clientWidth >= r.scrollWidth - 4) best = cs.length - 1;
+    Array.prototype.forEach.call(document.querySelectorAll('.rnSec .rvDot'), function (b, i) { b.classList.toggle('on', i === best); b.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.rnSec .rvDot'); if (!b) return;
+    var r = rail(); if (!r) return; var c = cards(r)[+b.getAttribute('data-rv')]; if (!c) return;
+    var edge = parseFloat(getComputedStyle(r).paddingLeft) || 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    r.scrollTo({ left: c.offsetLeft - edge, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  var t; document.addEventListener('scroll', function (e) { if (e.target && e.target.classList && e.target.classList.contains('rvRail')) { clearTimeout(t); t = setTimeout(mark, 60); } }, true);
+  window.addEventListener('resize', mark);
+})();
+</script>
+<script>
+/* Deep links (e.g. home.html#rally-notes): the page is rendered by script after load, so the browser
+   can't find the anchor on its own. Scroll to it once it exists, and re-check while images settle. */
+(function () {
+  var id = decodeURIComponent((location.hash || '').slice(1));
+  if (!id || !/^[A-Za-z][\w-]*$/.test(id)) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var userMoved = false, tries = 0;
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true }); });
+  function go() {
+    if (userMoved) return;
+    var el = document.getElementById(id);
+    if (!el) { if (tries++ < 40) setTimeout(go, 100); return; }
+    var hdr = document.querySelector('header');
+    var off = hdr && getComputedStyle(hdr).position !== 'static' ? hdr.getBoundingClientRect().height : 0;
+    window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - off);
+  }
+  function run() { go(); [400, 1200, 2500].forEach(function (t) { setTimeout(go, t); }); }
+  if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
 })();
 </script>
 </body>
