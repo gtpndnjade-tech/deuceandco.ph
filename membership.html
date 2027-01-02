@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Deuce&amp;Co.PH Membership: ₱800 per season for Season 01 (January 3 – April 30, 2027). Members-Only Matches twice a week, a welcome kit, priority booking, Members’ Hitting Hour and seasonal racket rental. Biñan, Laguna.">
+<meta name="description" content="Deuce&amp;Co.PH Barkada Membership: ₱800 per season for Season 01 (January 3 – April 30, 2027). Members-Only Matches every weekend, a welcome kit, priority booking, Members’ Hitting Hour and seasonal racket rental. Biñan, Laguna.">
 <link rel="canonical" href="https://deuceandcoph.com/membership.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deuce&amp;Co.PH">
@@ -698,7 +698,7 @@ header .tzMiP{display:flex;justify-content:space-between;gap:12px}
 header .tzMiP span{opacity:.75}
 .ftTxt a.ftLink{white-space:nowrap}
 
-/* ===== SEASON 01 · ₱800 DEUCE&amp;CO.PH MEMBERSHIP additions ===== */
+/* ===== SEASON 01 · ₱800 DEUCE&amp;CO.PH BARKADA MEMBERSHIP additions ===== */
 .mpHeroFee{display:block;margin-top:22px!important;font-size:14px;color:var(--li)}
 .mpBenNote{margin-top:28px!important;font-size:15px;line-height:1.6;color:var(--mutD);max-width:70ch}
 .mpEst{margin-top:auto;padding-top:10px;font-size:11px;letter-spacing:.14em;color:var(--li)}
@@ -845,6 +845,56 @@ header .tzMiP span{opacity:.75}
 .rrPhoto img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;max-height:560px}
 .rrPhoto figcaption{font-size:11px;opacity:.6;margin-top:10px;border-top:1px solid var(--lnL);padding-top:10px}
 @media (max-width:900px){.rrHeadP{grid-template-columns:minmax(0,1fr)}.rrPhoto{max-width:420px}.rrPhoto img{aspect-ratio:4/3;object-position:50% 30%}}
+
+.mpHeroReg{display:block;margin-top:8px!important;font-size:13px;color:var(--iv);opacity:.85}
+.mpPolicy{border:1px solid var(--lnD);padding:22px 22px 18px;margin-top:-8px}
+.mpPolList{list-style:none;margin:6px 0 16px;padding:0;counter-reset:pp}
+.mpPolList li{counter-increment:pp;display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--lnD);font-size:15px;line-height:1.55;color:var(--mutD)}
+.mpPolList li .m{font-size:11px;color:var(--li);padding-top:3px}
+.mpAgree2 span{font-size:15px}
+.mpClosed{border:1px solid var(--lnD);padding:28px}
+@media (max-width:700px){.mpPolList li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* FOUR PILLARS · editorial cards */
+.plHint{display:none;font-size:11px;color:#C8E85C;margin-top:14px!important}
+@media (max-width:700px){.plHint{display:block}}
+.plEye{display:block;font-size:14px;color:#C8E85C;margin-bottom:16px}
+.plH{margin-bottom:48px}
+.plGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.plCard{background:#F5F0E8;color:#12382E;display:flex;flex-direction:column;outline:none;transition:transform 300ms cubic-bezier(.16,1,.3,1),box-shadow 300ms ease}
+.plCard:focus-visible{box-shadow:0 0 0 3px #C8E85C}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.plCard:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(0,0,0,.6)}}
+.plPh{margin:0;aspect-ratio:4/3;overflow:hidden;background:#E6DDCB}
+.plPh img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 600ms ease}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.plCard:hover .plPh img{transform:scale(1.04)}}
+.plTx{padding:24px 24px 22px;display:flex;flex-direction:column;flex:1}
+.plNo{font-size:12px;color:#C25B33}
+.plName{font-size:clamp(40px,3.6vw,56px);line-height:.9;margin:8px 0 6px}
+.plLine{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.2;color:#12382E;margin-bottom:16px!important}
+.plList{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid rgba(18,56,46,.16)}
+.plList li{padding:11px 0 11px 18px;border-bottom:1px solid rgba(18,56,46,.16);position:relative}
+.plList li::before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;background:#A9C24B}
+.plList strong{display:block;font-size:15px;line-height:1.3;font-weight:600}
+.plList span{display:block;font-size:13px;line-height:1.45;color:rgba(18,56,46,.66);margin-top:2px}
+.plTag{margin-top:auto;font-size:11px;letter-spacing:.14em;color:#12382E;background:#C8E85C;align-self:flex-start;padding:6px 10px}
+@media (max-width:1100px){.plGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+ .plGrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:0 16px 8px;scroll-padding:0 16px;scrollbar-width:none}
+ .plGrid::-webkit-scrollbar{display:none}
+ .plCard{flex:0 0 84%;scroll-snap-align:start}
+ .plPh{aspect-ratio:16/10}
+}
+
+/* benefits header: asymmetric editorial split */
+.plHead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34%);gap:48px;align-items:end;margin-bottom:48px}
+.plHead .plH{margin:0}
+.plIntro{border-top:1px solid rgba(245,240,232,.28);padding-top:20px;padding-bottom:.08em}
+.plIntroP{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:#F5F0E8}
+.plMeta{margin:18px 0 0;display:grid;gap:8px}
+.plMeta div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.plMeta dt{font-size:11px;letter-spacing:.16em;color:#C8E85C;min-width:112px}
+.plMeta dd{margin:0;font-size:11px;letter-spacing:.16em;color:#F5F0E8;opacity:.72}
+@media (max-width:900px){.plHead{grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:36px}}
 </style>
 </head>
 <body>
@@ -875,6 +925,7 @@ header .tzMiP span{opacity:.75}
 <h1 class="d mpH1" id="mpTitle">MORE THAN A GAME.<br>A COMMUNITY.</h1>
 <p class="mpLead">Member programmes, a season of club traditions and a barkada that grows with your game. Becoming a member means joining a community that inspires you to learn, compete and connect, on and off the court.</p>
 <p class="m mpHeroFee"><span data-cfg="fee">₱800</span> PER SEASON · SEASON 01 · <span data-cfg="seasonShort">JAN 3 – APR 30, 2027</span></p>
+<p class="m mpHeroReg">REGISTRATION OPEN UNTIL JANUARY 17, 2027</p>
 <div class="mpCtas">
 <a class="cta mpBtn mpBtnLime" href="#apply">JOIN THE BARKADA <span aria-hidden="true">→</span></a>
 <a class="cta mpBtn mpBtnGhost" href="#experience">EXPLORE MEMBERSHIP <span aria-hidden="true">↓</span></a>
@@ -901,21 +952,48 @@ header .tzMiP span{opacity:.75}
 </div>
 </section>
 
-<!-- 02 · MEMBERSHIP PRIVILEGES (edit the cards below) -->
+<!-- 02 · MEMBER BENEFITS · FOUR PILLARS (edit the cards below) -->
 <section class="mpSec mpForest" id="privileges" aria-labelledby="mpProgT">
 <div class="wrap">
-<div class="mpBar mpBarD"><span class="m mpNo">02</span><span class="m mpBarM">MEMBERSHIP PRIVILEGES</span></div>
-<h2 class="d mpH2" id="mpProgT">WHAT MEMBERSHIP OPENS UP</h2>
-<ul class="mpBen mpBen3">
-<li tabindex="0" class="mpBenI mpProg mpSig"><svg class="mpIc" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20h30M20 6v28"/><circle cx="11" cy="13" r="3"/><circle cx="29" cy="27" r="3"/></svg><span class="m mpMeta">SIGNATURE PROGRAMME · TWICE WEEKLY</span><h3 class="d mpBenT">MEMBERS-ONLY MATCHES</h3><p>Two exclusive match nights a week, reserved for active members. We match you by skill level, availability and preferred format, for friendly singles and doubles.</p><p>Court fees and applicable match fees are charged separately. Subject to availability.</p><span class="m mpEst">CURATED PLAYER MATCHMAKING</span></li>
-<li tabindex="0" class="mpBenI mpProg"><svg class="mpIc" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 6l-8 5 3 7 4-2v18h14V16l4 2 3-7-8-5c-1 3-4 5-6 5s-5-2-6-5z"/></svg><span class="m mpMeta">INCLUDED WITH MEMBERSHIP</span><h3 class="d mpBenT">MEMBER WELCOME KIT</h3><p>Official T-shirt, wristband and digital membership card.</p><span class="m mpEst">ONE KIT PER MEMBER</span></li>
-<li tabindex="0" class="mpBenI mpProg"><svg class="mpIc" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="11" r="4"/><circle cx="27" cy="11" r="4"/><path d="M6 32c0-6 3-10 7-10s7 4 7 10M20 32c0-6 3-10 7-10s7 4 7 10"/></svg><span class="m mpMeta">TWICE WEEKLY · SOCIAL TENNIS</span><h3 class="d mpBenT">BARKADA RALLY NIGHTS</h3><p>Priority booking for our twice-weekly social tennis sessions.</p><span class="m mpEst">PRIORITY BOOKING</span></li>
-<li tabindex="0" class="mpBenI mpProg"><svg class="mpIc" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M9 12c6 4 6 12 0 16M31 12c-6 4-6 12 0 16"/></svg><span class="m mpMeta">WEEKLY · MEMBERS ONLY</span><h3 class="d mpBenT">MEMBERS’ HITTING HOUR</h3><p>Exclusive weekly practice sessions to sharpen your skills and build consistency.</p><span class="m mpEst">WEEKLY PRACTICE</span></li>
-<li tabindex="0" class="mpBenI mpProg"><svg class="mpIc" viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="3"/><path d="M17 30h6M16 14l4 4 6-7"/></svg><span class="m mpMeta">ON RECLUB · INTERCLUB</span><h3 class="d mpBenT">PRIORITY OPEN PLAYS &amp; DUAL MEETS</h3><p>Priority seats for selected Reclub activities, including Open Plays and interclub friendlies.</p><span class="m mpEst">PRIORITY SEATS</span></li>
-<li tabindex="0" class="mpBenI mpProg"><svg class="mpIc" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="14" r="9"/><path d="M21 21l12 13M9 8l12 12M9 20L21 8"/></svg><span class="m mpMeta">MEMBER RATES · PAID SERVICES</span><h3 class="d mpBenT">DISCOUNTED DEUCE&amp;CO. COACHING, GEAR RENTAL &amp; SERVICES</h3><p>Exclusive member rates on Deuce&amp;Co.PH coaching, gear rental and our other paid services, including hitting partners.</p><span class="m mpEst">MEMBER RATES</span></li>
-<li tabindex="0" class="mpBenI mpProg"><svg class="mpIc" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19z"/><circle cx="20" cy="16" r="4"/></svg><span class="m mpMeta">SOUTH CITY HOMES</span><h3 class="d mpBenT">SOUTH CITY HOMES TENNIS CLUB PRIORITY</h3><p>Priority booking at South City Homes Tennis Club, subject to availability.</p><span class="m mpEst">PRIORITY BOOKING</span></li>
-<li tabindex="0" class="mpBenI mpProg"><svg class="mpIc" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="14" rx="9" ry="11"/><path d="M20 25v11M12 10h16M12 18h16M16 5v18M24 5v18"/></svg><span class="m mpMeta">OPTIONAL ADD-ON</span><h3 class="d mpBenT">SEASONAL RACKET RENTAL</h3><p>Borrow a racket for every game all season, from ₱200.</p><span class="m mpEst">FROM ₱200 A SEASON</span></li>
-</ul>
+<div class="mpBar mpBarD"><span class="m mpNo">02</span><span class="m mpBarM">SEASON 01 MEMBER BENEFITS</span></div>
+<span class="m plEye">WHAT YOUR MEMBERSHIP UNLOCKS</span>
+<div class="plHead">
+<h2 class="d mpH2 plH" id="mpProgT">PLAY. CONNECT.<br>SAVE. BELONG.</h2>
+<div class="plIntro">
+<p class="plIntroP">Four pillars. One ₱800 season. Built to get you on court more often, with players at your level.</p>
+<dl class="plMeta">
+<div><dt class="m">INCLUDED</dt><dd class="m">WELCOME KIT · DIGITAL CARD</dd></div>
+<div><dt class="m">SEPARATE FEES</dt><dd class="m">COURT, MATCH &amp; SESSIONS</dd></div>
+</dl>
+</div>
+</div>
+<div class="plGrid">
+<article class="plCard" tabindex="0">
+<figure class="plPh"><img src="img/membership/pillar-play.jpg" alt="A Deuce&amp;Co.PH coach feeding balls to a young player at the net" loading="lazy" width="1200" height="900"></figure>
+<div class="plTx"><span class="m plNo">01</span><h3 class="d plName">PLAY.</h3><p class="plLine">More match play, at your level.</p>
+<ul class="plList"><li><strong>Members-Only Matches</strong><span>Every weekend · signature programme</span></li><li><strong>Curated player matchmaking</strong><span>By level, availability and format</span></li><li><strong>Members’ Hitting Hour</strong><span>Weekly schedule · subject to court availability</span></li><li><strong>Season Leaderboard</strong><span>See how the barkada is playing this season</span></li></ul>
+<span class="m plTag">MEMBERS ONLY</span></div>
+</article>
+<article class="plCard" tabindex="0">
+<figure class="plPh"><img src="img/membership/pillar-connect.jpg" alt="The Deuce&amp;Co.PH barkada with their rackets behind the Christmas Party banner at Jingle Ball Holiday Doubles" loading="lazy" width="1200" height="900" style="object-position:50% 60%"></figure>
+<div class="plTx"><span class="m plNo">02</span><h3 class="d plName">CONNECT.</h3><p class="plLine">First in line for the barkada.</p>
+<ul class="plList"><li><strong>Barkada Rally Nights</strong><span>Fun matches continue · with priority booking</span></li><li><strong>Priority Reclub Open Plays &amp; Dual Meets</strong><span>Early access · subject to availability</span></li><li><strong>Exclusive social events</strong><span>Members-only gatherings, on and off the court</span></li><li><strong>South City Homes Tennis Court priority</strong><span>Priority court booking · fees separate</span></li></ul>
+<span class="m plTag">PRIORITY ACCESS</span></div>
+</article>
+<article class="plCard" tabindex="0">
+<figure class="plPh"><img src="assets/yonex-vcore-tour-f-red.jpg" alt="A red Yonex VCORE racket from the Deuce&amp;Co.PH racket list" loading="lazy" style="object-position:50% 30%"></figure>
+<div class="plTx"><span class="m plNo">03</span><h3 class="d plName">SAVE.</h3><p class="plLine">Preferred member pricing, all season.</p>
+<ul class="plList"><li><strong>Seasonal racket rental</strong><span>Optional add-on · from ₱200 for the season</span></li><li><strong>Hitting partner member rates</strong><span>Paid sessions · standard from ₱200/hr · member rate via DM</span></li><li><strong>Coaching and gear rental</strong><span>Member rates · confirmed before booking</span></li></ul>
+<span class="m plTag">PAID SERVICES · MEMBER RATES</span></div>
+</article>
+<article class="plCard" tabindex="0">
+<figure class="plPh"><img src="img/membership/pillar-belong.jpg" alt="A member in the Deuce&amp;Co.PH T-shirt, emblem and BIÑAN, LAGUNA on the back, at Mt. Malarayat" loading="lazy" width="1200" height="900"></figure>
+<div class="plTx"><span class="m plNo">04</span><h3 class="d plName">BELONG.</h3><p class="plLine">Wear the club.</p>
+<ul class="plList"><li><strong>Official Deuce&amp;Co.PH T-shirt</strong><span>Your size, XS to 2XL</span></li><li><strong>Deuce&amp;Co.PH wristband</strong><span>The signature member band</span></li><li><strong>Digital membership card</strong><span>Issued after payment verification</span></li></ul>
+<span class="m plTag">INCLUDED IN ₱800</span></div>
+</article>
+</div>
+<p class="m plHint" aria-hidden="true">SWIPE FOR ALL FOUR →</p>
 <p class="mpBenNote">All programmes are subject to schedule, availability, applicable fees and our booking guidelines. Court, match, coaching, gear rental and service fees are paid separately.</p>
 </div>
 </section>
@@ -953,7 +1031,7 @@ header .tzMiP span{opacity:.75}
 <article class="mpOffer">
 <div class="mpOfferL">
 <span class="m mpK">ONE MEMBERSHIP PROGRAMME</span>
-<h2 class="d mpOfferN" id="mpOfferT">DEUCE&amp;CO.PH MEMBERSHIP</h2>
+<h2 class="d mpOfferN" id="mpOfferT">DEUCE&amp;CO.PH BARKADA MEMBERSHIP</h2>
 <div class="d mpPrice"><span data-cfg="fee">₱800</span></div>
 <span class="m mpValid">PER SEASON · <span data-cfg="seasonShort">JAN 3 – APR 30, 2027</span></span>
 <ul class="mpHi">
@@ -965,7 +1043,7 @@ header .tzMiP span{opacity:.75}
 <div class="mcCard" role="img" aria-label="Sample Deuce&amp;Co.PH digital membership card">
 <div class="mcTop"><img src="img/deuceandco-logo-cream.svg" alt="" class="mcLogo" width="369" height="84"><span class="m mcSeason">SEASON 01 · 2027</span></div>
 <svg class="mcBall" viewBox="668 359 160 160" aria-hidden="true"><defs><clipPath id="ocbc"><circle cx="748" cy="439" r="80"/></clipPath></defs><circle cx="748" cy="439" r="80" fill="#A9C24B"/><path clip-path="url(#ocbc)" d="M681 393C703 381 724 385 741 412C762 446 797 453 827 421M727 517C749 478 785 465 814 488" fill="none" stroke="#F5F0E8" stroke-width="7" stroke-linecap="round"/></svg>
-<div class="mcMid"><span class="m mcK">DEUCE&amp;CO.PH MEMBERSHIP</span><span class="d mcName">YOUR NAME</span></div>
+<div class="mcMid"><span class="m mcK">DEUCE&amp;CO.PH BARKADA MEMBERSHIP</span><span class="d mcName">YOUR NAME</span></div>
 <div class="mcBot"><div><span class="m mcK">MEMBER NO.</span><span class="m mcV">S01 · 0001</span></div><div><span class="m mcK">VALID</span><span class="m mcV">03 JAN – 30 APR 2027</span></div></div>
 </div>
 <p class="m ocCap">YOUR DIGITAL MEMBERSHIP CARD · SENT TO YOUR INSTAGRAM OR MESSENGER DM AS AN IMAGE ONCE YOUR PAYMENT IS VERIFIED · SAVE IT TO YOUR PHONE</p>
@@ -1029,7 +1107,7 @@ header .tzMiP span{opacity:.75}
 <div class="mpApplyHead">
 <div class="mpBar mpBarD"><span class="m mpNo">06</span><span class="m mpBarM">MEMBERSHIP APPLICATION · SEASON 01</span></div>
 <h2 class="d mpH2" id="mpApplyT">APPLY TO JOIN</h2>
-<p class="mpApplyLead">Applying is free. Your membership becomes active only after we send payment instructions, receive your payment (<span data-cfg="fee">₱800</span>, or your package total) and confirm it with you. Season 01 memberships activate on January 3, 2027.</p>
+<p class="mpApplyLead">Applying is free. Your membership becomes active only after we send payment instructions, receive your payment (<span data-cfg="fee">₱800</span>, or your package total) and confirm it with you. Registration for Season 01 is open until January 17, 2027. Your membership runs from the day we verify your payment until April 30, 2027.</p>
 <ol class="mpNext mpHow">
 <li><span class="m">01 · APPLY</span>Fill in the form below. It’s free and takes about a minute.</li>
 <li><span class="m">02 · PAY</span>We DM you payment instructions from @deuceandco.ph or our official Facebook page. Send a screenshot of your payment in the same chat.</li>
@@ -1074,8 +1152,12 @@ header .tzMiP span{opacity:.75}
 <p class="mpTotal" aria-live="polite"><span class="m">YOUR SEASON 01 TOTAL</span><strong class="d" id="mpTotal">₱800</strong></p>
 <div class="mpF"><label class="m" for="f-social">INSTAGRAM OR FACEBOOK NAME · OPTIONAL</label><input id="f-social" name="social" type="text" maxlength="60" autocomplete="off" autocapitalize="none" placeholder="@yourhandle"></div>
 <fieldset class="mpF" data-req="1" data-group="agree" data-err="Please tick this to apply."><legend class="sr">Agreement</legend>
-<label class="mpAgree"><input type="checkbox" name="agree" value="Yes"><span>I have read and agree to the <a href="#terms" class="mpLink">membership terms</a>. I understand my membership is active only after payment is verified, it is valid for one season, and court fees, match fees, coaching, gear rental, hitting partner and other service fees, tournaments, other merchandise and event fees are paid separately. If I choose a seasonal racket, it is one racket, subject to availability, borrowed for each game and returned after every game. Deuce&amp;Co.PH uses my details only to process my membership and contact me about it.</span></label>
+<label class="mpAgree"><input type="checkbox" name="agree" value="Yes"><span>I have read and agree to the <a href="#terms" class="mpLink">membership terms</a>. I understand my membership is active only after payment is verified, it is valid for one season, and court fees, match fees, coaching, gear rental, hitting partner and other service fees, tournaments, other merchandise and event fees are paid separately. If I choose a seasonal racket, it is one racket, subject to availability, borrowed for each game and returned after every game. I agree to the refund, cancellation and transfer policy shown when I tick this box. Deuce&amp;Co.PH uses my details only to process my membership and contact me about it.</span></label>
 <p class="mpErr" aria-live="polite"></p></fieldset>
+<div class="mpPolicy" id="mpPolicy" hidden>
+<span class="m mpK">REFUND, CANCELLATION &amp; TRANSFER POLICY · SEASON 01</span>
+<ol class="mpPolList"><li><span class="m">BEFORE YOU PAY</span>Applying is free. You can cancel any time before you pay, with nothing to refund.</li><li><span class="m">WITHIN 7 DAYS OF VERIFICATION</span>Cancel within 7 days of your payment being verified, before you collect your welcome kit or join a member session, and we refund your payment in full.</li><li><span class="m">AFTER THAT</span>Once you have collected your welcome kit, joined a member session or passed the 7 days, the membership fee is non-refundable.</li><li><span class="m">SEASONAL RACKET</span>If we can’t provide a racket in your category, we refund the rental fee in full. Otherwise it is non-refundable after your first borrowed game.</li><li><span class="m">SESSIONS WE CANCEL</span>If we cancel a session because of weather or a court issue, we reschedule it or refund that session’s fee. The membership fee is not affected.</li><li><span class="m">TRANSFERS</span>Memberships are personal and can’t be transferred. You may pass yours to another player once, before registration closes on January 17, 2027, if your welcome kit hasn’t been collected. They complete the application in their own name.</li><li><span class="m">NO EXTENSIONS</span>Every Season 01 membership ends on April 30, 2027. Missed sessions aren’t carried over or refunded.</li><li><span class="m">HOW TO ASK</span>DM @deuceandco.ph or our official Facebook page, or email deuceandcoph@gmail.com. Approved refunds go back to the account you paid from within 7 days.</li></ol>
+</div>
 <div class="mpFoot">
 <button type="submit" class="cta mpBtn mpBtnLime" id="mpGo">SUBMIT APPLICATION <span aria-hidden="true">→</span></button>
 <p class="mpFail" id="mpFail" role="alert"></p>
@@ -1111,30 +1193,32 @@ header .tzMiP span{opacity:.75}
 <summary class="mpFaqBtn"><span class="m mpFaqOpen">OPEN FAQ &amp; TERMS</span><span class="m mpFaqClose">CLOSE FAQ &amp; TERMS</span><span class="mpPlus" aria-hidden="true"></span></summary>
 <div class="mpFaqBody">
 <div class="mpFaq">
-<details><summary>What is the Deuce&amp;Co.PH Membership?<span class="mpPlus" aria-hidden="true"></span></summary><p>It’s our one and only membership programme. For ₱800 per season, you get a welcome kit, Members-Only Matches, the other member privileges and priority access.</p></details>
+<details><summary>What is the Deuce&amp;Co.PH Barkada Membership?<span class="mpPlus" aria-hidden="true"></span></summary><p>It’s our one and only membership programme. For ₱800 per season, you get a welcome kit, Members-Only Matches, the other member privileges and priority access.</p></details>
 <details><summary>How long does a membership last?<span class="mpPlus" aria-hidden="true"></span></summary><p>One season. Season 01 runs from January 3 to April 30, 2027, and every Season 01 membership ends on April 30, 2027. There is no lifetime membership.</p></details>
-<details><summary>When does my membership become active?<span class="mpPlus" aria-hidden="true"></span></summary><p>Once we’ve verified your payment and confirmed it with you by DM. Season 01 memberships confirmed before January 3 activate on January 3, 2027.</p></details>
+<details><summary>When does my membership become active?<span class="mpPlus" aria-hidden="true"></span></summary><p>Once we’ve verified your payment and confirmed it with you by DM. It then runs until April 30, 2027. Registration for Season 01 closes on January 17, 2027.</p></details>
 <details><summary>What does the ₱800 cover?<span class="mpPlus" aria-hidden="true"></span></summary><p>Your welcome kit (official T-shirt, wristband and digital membership card), membership status, the member privileges and priority access for the season. It does not include court rental, match fees, coaching, gear rental, hitting partner or other service fees, tournament fees, other merchandise or individual event fees.</p></details>
-<details><summary>What are Members-Only Matches?<span class="mpPlus" aria-hidden="true"></span></summary><p>Two exclusive match nights a week, reserved for active members. We match players by skill level, availability and preferred match format, for friendly singles and doubles. Court fees and applicable match fees are charged separately, and matches are subject to availability.</p></details>
+<details><summary>What are Members-Only Matches?<span class="mpPlus" aria-hidden="true"></span></summary><p>A weekly members-only match programme on weekends, reserved for active members. We match players by skill level, availability and preferred match format, for friendly singles and doubles. Court fees and applicable match fees are charged separately, and matches are subject to availability.</p></details>
 <details><summary>Are coaching, gear rental and hitting partners free for members?<span class="mpPlus" aria-hidden="true"></span></summary><p>No. They are paid services, and active members get exclusive member rates on Deuce&amp;Co.PH coaching, gear rental and our other services, including hitting partners. We confirm your rate by DM before you book. Court fees are separate.</p></details>
 <details><summary>What is seasonal member racket rental?<span class="mpPlus" aria-hidden="true"></span></summary><p>An optional add-on for active members: a racket to borrow for every game of the season, for a one-time fee of ₱200 (Essential, beginner), ₱300 (Performance, intermediate) or ₱400 (Elite, advanced). With membership, that’s ₱1,000, ₱1,100 or ₱1,200. One racket per member, subject to inventory availability. You borrow it for each game and return it after every game. Membership does not include a complimentary racket.</p></details>
+<details><summary>Can I get a refund or transfer my membership?<span class="mpPlus" aria-hidden="true"></span></summary><p>Yes, within limits. You can cancel for a full refund within 7 days of payment verification if you haven’t collected your welcome kit or joined a member session. After that the fee is non-refundable. You can pass your membership to another player once before January 17, 2027, if your kit hasn’t been collected. The full policy is in the membership terms below.</p></details>
 <details><summary>How do I pay?<span class="mpPlus" aria-hidden="true"></span></summary><p>After you apply, we’ll DM you payment instructions from @deuceandco.ph on Instagram or our official Facebook page. Send a screenshot of your payment in the same chat so we can verify it. We never ask for card details on this website.</p></details>
 <details><summary>Can non-members still join Deuce&amp;Co.PH activities?<span class="mpPlus" aria-hidden="true"></span></summary><p>Yes. Rentals, coaching and our open events stay open to everyone. Members-Only Matches and Members’ Hitting Hour are for members only. Members also get priority booking for Barkada Rally Nights and South City Homes Tennis Club, plus priority seats for selected Open Plays and Dual Meets.</p></details>
 </div>
 <details class="mpTermsD" id="terms"><summary><span class="m">MEMBERSHIP TERMS &amp; CONDITIONS</span><span class="mpPlus" aria-hidden="true"></span></summary>
 <ol class="mpTerms">
-<li><h3 class="m">THE PROGRAMME</h3><p>Deuce&amp;Co.PH Membership is the only membership programme offered by Deuce&amp;Co.PH. The membership fee is ₱800 per season.</p></li>
+<li><h3 class="m">THE PROGRAMME</h3><p>Deuce&amp;Co.PH Barkada Membership is the only membership programme offered by Deuce&amp;Co.PH. The membership fee is ₱800 per season.</p></li>
 <li><h3 class="m">VALIDITY</h3><p>A membership is valid for one season. Season 01 runs from January 3 to April 30, 2027, and all Season 01 memberships end on April 30, 2027, whatever the date you joined. There is no lifetime membership.</p></li>
 <li><h3 class="m">RENEWAL</h3><p>Membership must be renewed every new season. Renewal is not automatic.</p></li>
-<li><h3 class="m">ACTIVATION</h3><p>A membership is active only after Deuce&amp;Co.PH has verified your payment and confirmed it with you by direct message. Season 01 memberships confirmed before January 3, 2027 activate on that date.</p></li>
+<li><h3 class="m">ACTIVATION</h3><p>A membership is active only after Deuce&amp;Co.PH has verified your payment and confirmed it with you by direct message. Registration for Season 01 is open until January 17, 2027.</p></li>
 <li><h3 class="m">WHAT THE FEE COVERS</h3><p>The fee covers the Member Welcome Kit, membership status, the member privileges listed on this page and priority access.</p></li>
 <li><h3 class="m">WHAT THE FEE DOES NOT COVER</h3><p>Court rental fees, match fees, coaching fees, gear rental (including seasonal racket rental), hitting partner and other service fees, tournament fees, merchandise outside the welcome kit and individual event participation fees are not included and are paid separately.</p></li>
 <li><h3 class="m">AVAILABILITY</h3><p>All activities are subject to schedule, availability, applicable fees and Deuce&amp;Co.PH booking guidelines. Membership does not include a guaranteed number of sessions or unlimited play.</p></li>
-<li><h3 class="m">MEMBERS-ONLY MATCHES</h3><p>Two match nights a week are reserved for active members. Players are matched by skill level, availability and preferred match format. Court fees and applicable match fees are charged separately. Matches are subject to availability.</p></li>
+<li><h3 class="m">MEMBERS-ONLY MATCHES</h3><p>A weekly weekend match programme is reserved for active members. Players are matched by skill level, availability and preferred match format. Court fees and applicable match fees are charged separately. Matches are subject to availability.</p></li>
 <li><h3 class="m">MEMBER RATES</h3><p>Deuce&amp;Co.PH coaching, gear rental and other services, including hitting partners, are paid services. Active members pay member rates, confirmed before booking. Court fees are separate.</p></li>
 <li><h3 class="m">MEMBERSHIP CARD</h3><p>Each member receives one digital membership card after payment is verified. The card is proof of membership for the season shown on it.</p></li>
 <li><h3 class="m">WELCOME KIT</h3><p>Each member receives one official T-shirt, one wristband and one digital membership card per season, after payment is verified. T-shirt sizes are subject to availability. Any other merchandise is sold separately.</p></li>
 <li><h3 class="m">SEASONAL RACKET RENTAL</h3><p>Seasonal member racket rental is an optional add-on for active members: ₱200 (Essential), ₱300 (Performance) or ₱400 (Elite), a one-time fee covering the season. It is limited to one racket per member, subject to inventory availability, and the racket is borrowed for each game and must be returned after every game throughout the season. Damage, loss and maintenance terms are shared and confirmed before the first game. Membership does not include a complimentary racket.</p></li>
+<li><h3 class="m">REFUNDS, CANCELLATION AND TRANSFERS</h3><p><strong>Before you pay.</strong> Applying is free. You can cancel any time before you pay, with nothing to refund. <strong>Within 7 days of verification.</strong> Cancel within 7 days of your payment being verified, before you collect your welcome kit or join a member session, and we refund your payment in full. <strong>After that.</strong> Once you have collected your welcome kit, joined a member session or passed the 7 days, the membership fee is non-refundable. <strong>Seasonal racket.</strong> If we can’t provide a racket in your category, we refund the rental fee in full. Otherwise it is non-refundable after your first borrowed game. <strong>Sessions we cancel.</strong> If we cancel a session because of weather or a court issue, we reschedule it or refund that session’s fee. The membership fee is not affected. <strong>Transfers.</strong> Memberships are personal and can’t be transferred. You may pass yours to another player once, before registration closes on January 17, 2027, if your welcome kit hasn’t been collected. They complete the application in their own name. <strong>No extensions.</strong> Every Season 01 membership ends on April 30, 2027. Missed sessions aren’t carried over or refunded. <strong>How to ask.</strong> DM @deuceandco.ph or our official Facebook page, or email deuceandcoph@gmail.com. Approved refunds go back to the account you paid from within 7 days.</p></li>
 <li><h3 class="m">PAYMENT</h3><p>Payment instructions are sent only by direct message from @deuceandco.ph on Instagram or the official Deuce&amp;Co.PH Facebook page. Deuce&amp;Co.PH never asks for card details on this website.</p></li>
 <li><h3 class="m">YOUR DETAILS</h3><p>Deuce&amp;Co.PH uses the details in your application only to process your membership and contact you about it.</p></li>
 </ol>
@@ -1179,7 +1263,7 @@ header .tzMiP span{opacity:.75}
 <script>
 /* ===== MEMBERSHIP · settings. Change these to update the page. ===== */
 var MEMBERSHIP = {
-  name: 'Deuce&Co.PH Membership',
+  name: 'Deuce&Co.PH Barkada Membership',
   fee: '₱800',                                // per season; shown on the page and in the application
   season: 'Season 01',
   seasonShort: 'JAN 3 – APR 30, 2027',
@@ -1315,7 +1399,7 @@ var MEMBERSHIP = {
     // Same flat layout as the Holiday registration email: subject, form type, the choices, then contact details.
     var payload = {
       _subject: 'Membership application · ' + C.season + ': ' + (d.full_name || 'New member'),
-      form_type: 'Deuce&Co.PH membership application',
+      form_type: 'Deuce&Co.PH Barkada Membership application',
       membership: C.name,
       membership_fee: C.fee + ' per season',
       season: C.seasonLong,
@@ -1333,6 +1417,7 @@ var MEMBERSHIP = {
       city: d.city,
       instagram_or_facebook: d.social.replace(/^@+/, ''),
       agreed_to_terms: form.querySelector('input[name="agree"]:checked') ? 'Yes' : '',
+      agreed_to_refund_policy: form.querySelector('input[name="agree"]:checked') ? 'Yes (shown when terms were ticked)' : '',
       submitted_at: new Date().toISOString()
     };
     fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
@@ -1488,6 +1573,23 @@ wireHeader();
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
     openFor(a.getAttribute('href'));
   });
+})();
+</script>
+
+<script>
+/* Refund policy appears when the terms box is ticked. Season 01 registration closes after Jan 17, 2027 (Manila time). */
+(function () {
+  var form = document.getElementById('mpForm'); if (!form) return;
+  var box = form.querySelector('input[name="agree"]'), pol = document.getElementById('mpPolicy');
+  function sync() { if (pol) pol.hidden = !(box && box.checked); }
+  if (box) box.addEventListener('change', sync); sync();
+  var CLOSES = new Date('2027-01-17T23:59:59+08:00');
+  if (Date.now() > CLOSES.getTime()) {
+    var note = document.createElement('div'); note.className = 'mpClosed';
+    note.innerHTML = '<h3 class="d mpDoneT">SEASON 01 REGISTRATION IS CLOSED.</h3><p class="mpDoneP">Registration closed on January 17, 2027. Message us on <a class="mpLink" href="https://ig.me/m/deuceandco.ph" target="_blank" rel="noopener">Instagram</a> or <a class="mpLink" href="https://m.me/61593264803515" target="_blank" rel="noopener">Messenger</a> to hear first when the next season opens.</p>';
+    form.parentNode.insertBefore(note, form); form.hidden = true;
+    var reg = document.querySelector('.mpHeroReg'); if (reg) reg.textContent = 'SEASON 01 REGISTRATION IS CLOSED';
+  }
 })();
 </script>
 </body>
