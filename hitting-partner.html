@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Book a Deuce&amp;Co.PH resident hitting partner in Biñan, Laguna. From ₱200 per session, all skill levels. Court fee separate. Tennis ball machine for rent too. Pick a player and ask for their availability by DM.">
+<meta name="description" content="Book a Deuce&amp;Co.PH resident hitting partner in Biñan, Laguna. From ₱200 per hour, all skill levels. Court fee separate. Tennis ball machine for rent too. Pick a player and ask for their availability by DM.">
 <link rel="canonical" href="https://deuceandcoph.com/hitting-partner.html">
 <meta name="theme-color" content="#EFE8DC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -494,7 +494,7 @@ legend.sr{left:0;top:0;max-width:1px}
 <h1 class="d hpH1" id="hpTitle">RALLY WITH<br>A RESIDENT.</h1>
 <div class="hpHeroRow">
 <p class="hpLead">Solo and need live reps? Pick one of our four resident players to rally, drill or warm up with. Choose a partner, check their availability by DM, and we’ll confirm your slot. Training solo? Our <a href="gear.html#ball-machine" class="bmLink">tennis ball machine</a> is for rent too.</p>
-<div class="hpPriceBox"><span class="m">PER SESSION · FROM</span><div class="d hpPrice">₱200</div><span class="m">₱250 ADVANCED · COURT FEE SEPARATE</span></div>
+<div class="hpPriceBox"><span class="m">PER HOUR · FROM</span><div class="d hpPrice">₱200</div><span class="m">₱250 ADVANCED · COURT FEE SEPARATE</span></div>
 </div>
 </div>
 </section>
@@ -503,7 +503,7 @@ legend.sr{left:0;top:0;max-width:1px}
 <div class="wrap">
 <div class="hpBar"><h2 class="d hpH2" id="hpPlayersT">OUR RESIDENT PLAYERS</h2><span class="m hpBarM">TAP A PLAYER TO ASK FOR THEIR AVAILABILITY</span></div>
 <div class="hpGrid" id="hpGrid"><!-- filled from RESIDENTS in the script below --></div>
-<p class="hpNote">Availability changes week to week, so every slot is confirmed by DM before you head to court. Rates are per session: ₱200 with Andro, Pearl or Kheino, ₱250 with Mikah. The court fee is charged separately and paid by the client.</p>
+<p class="hpNote">Availability changes week to week, so every slot is confirmed by DM before you head to court. Rates are per hour: ₱200 with Andro, Pearl or Keino, ₱250 with Micah. Each hour can include basic grips, warm-up drills, first swings and rallies, and it runs however you want the session to flow. The court fee is charged separately and paid by the client.</p>
 </div>
 </section>
 
@@ -582,12 +582,12 @@ legend.sr{left:0;top:0;max-width:1px}
    photo: put the file in img/hitting-partner/ (e.g. 'img/hitting-partner/player-01.jpg'). Leave '' to show the emblem until a photo is ready. ===== */
 var RESIDENTS = [
   { name: 'Andro', role: 'FOR BEGINNERS', rate: 200, note: 'Palarong Pambansa (Batang Pinoy) athlete. Made the move from basketball to tennis, so he knows what it’s like to start out. Hitting partner for beginners.', photo: 'img/hitting-partner/andro.jpg' },
-  { name: 'Pearl', role: 'BEGINNER & INTERMEDIATE', rate: 200, note: 'Came up through our coaching clinic, now a Deuce&Co.PH resident player. Hitting partner for beginner and intermediate players.', photo: 'img/hitting-partner/pearl.jpg' },
-  { name: 'Kheino', role: 'BEGINNER & INTERMEDIATE', rate: 200, note: 'Came up through our coaching clinic, now a Deuce&Co.PH resident player. Hitting partner for beginner and intermediate players.', photo: 'img/hitting-partner/kheino.jpg' },
-  { name: 'Mikah', role: 'FOR ADVANCED PLAYERS', rate: 250, note: 'Palarong Pambansa (Batang Pinoy) tennis athlete. Hitting partner for advanced players who want real pace and match play.', photo: 'img/hitting-partner/mikah.jpg' }
+  { name: 'Pearl', role: 'BEGINNER & INTERMEDIATE', rate: 200, note: 'Co-founder and community builder of Deuce&Co.PH. Trains with her dad, our Head Coach James, in Hong Kong and here in the Philippines whenever he’s around, and is a former member of the Biñan Youth Tennis Club. Hitting partner for beginner and intermediate players.', photo: 'img/hitting-partner/pearl.jpg' },
+  { name: 'Keino', role: 'BEGINNER & INTERMEDIATE', rate: 200, note: 'Came up through our coaching clinic, now a Deuce&Co.PH resident player. Hitting partner for beginner and intermediate players.', photo: 'img/hitting-partner/kheino.jpg' },
+  { name: 'Micah', role: 'FOR ADVANCED PLAYERS', rate: 250, note: 'Palarong Pambansa (Batang Pinoy) tennis athlete and former member of the Biñan Youth Tennis Club, where she trained and built a solid background and confidence on court. Hitting partner for advanced players who want real pace and match play.', photo: 'img/hitting-partner/mikah.jpg' }
 ];
-/* rate is in pesos per session. The court fee is separate and paid by the client. */
-function hpRate(r) { return '₱' + r.rate + ' / session'; }
+/* rate is in pesos per hour. The court fee is separate and paid by the client. */
+function hpRate(r) { return '₱' + r.rate + ' / hour'; }
 var HP_MESSENGER = 'https://m.me/61593264803515';
 (function () {
   'use strict';
@@ -614,7 +614,7 @@ var HP_MESSENGER = 'https://m.me/61593264803515';
     var player = radio('player') || 'Any available player';
     var res = RESIDENTS.filter(function (r) { return r.name === player; })[0];
     var L = ['Hi Deuce&Co! I’d like to book a hitting partner.', '',
-      'Player: ' + player + (res ? ' (' + hpRate(res) + ')' : ' (₱200–₱250 / session)'),
+      'Player: ' + player + (res ? ' (' + hpRate(res) + ')' : ' (₱200–₱250 / hour)'),
       'Preferred date: ' + (fmtDate(val('date')) || '[your date]'),
       'Preferred time: ' + (val('time') || '[your time]'),
       'My level: ' + (radio('level') || '[your level]')];
