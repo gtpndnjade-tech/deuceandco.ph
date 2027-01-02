@@ -183,6 +183,37 @@ header .tzMi.on{border-left-color:#A6C94A}
 header .tzMiP{display:flex;justify-content:space-between;gap:12px}
 header .tzMiP span{opacity:.75}
 .ftTxt a.ftLink{white-space:nowrap}
+
+/* SEASONAL MEMBER RENTAL */
+.lvlSeason{background:#12382E;color:#F4EEE1;border-color:#12382E}
+.lvlSeasonNote{display:block;margin-top:8px;font-size:12px;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:4px}
+.rsSec{background:#F5F0E8;color:#12382E;padding:96px 0;border-bottom:1px solid #12382E}
+.rsBar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:2px solid #12382E;padding-top:14px;font-size:13px}
+.rsHead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:end;margin:36px 0 48px}
+.rsHead h2{font-size:clamp(48px,7vw,104px);line-height:.92}
+.rsLead{font-style:italic;font-weight:500;font-size:clamp(24px,2.4vw,32px);line-height:1.25}
+.rsSub{margin-top:16px;font-size:17px;line-height:1.6;color:rgba(18,56,46,.72)}
+.rsCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rsCard{display:flex;flex-direction:column;gap:10px;padding:28px 26px;border:1px solid #12382E;color:#12382E;text-decoration:none;background:#F5F0E8;transition:background-color 250ms ease,color 250ms ease}
+.rsCard:hover,.rsCard:focus-visible{background:#12382E;color:#F4EEE1}
+.rsDark{background:#12382E;color:#F4EEE1}
+.rsDark:hover,.rsDark:focus-visible{background:#0c2a22}
+.rsLvl{font-size:12px;opacity:.8}
+.rsCat{font-size:clamp(34px,3.4vw,48px)}
+.rsFee{font-size:clamp(48px,5vw,72px);color:#A9C24B;-webkit-text-stroke:0}
+.rsCard:not(.rsDark) .rsFee{color:#12382E}
+.rsCard:hover .rsFee,.rsCard:focus-visible .rsFee{color:#C8E85C}
+.rsFee small{font-size:.32em;letter-spacing:.08em}
+.rsPk{font-size:12px;border-top:1px solid currentColor;padding-top:12px;margin-top:6px;opacity:.9}
+.rsGo{font-size:13px;margin-top:auto;padding-top:14px}
+.rsCmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:40px;border-top:1px solid rgba(18,56,46,.25);padding-top:22px}
+.rsK{display:block;font-size:12px;color:#C25B33;margin-bottom:8px}
+.rsCmp p{font-size:16px;line-height:1.6}
+.rsMore{margin-top:28px}
+.rsMore a{color:#12382E;font-variant-caps:all-small-caps;letter-spacing:.14em;font-weight:600;font-size:16px;text-underline-offset:6px}
+.mSeason{font-size:14px;line-height:1.5;margin:4px 0 10px;opacity:.85}
+.mSeason a{color:inherit;font-weight:600}
+@media (max-width:900px){.rsHead,.rsCmp{grid-template-columns:minmax(0,1fr);gap:20px}.rsCards{grid-template-columns:minmax(0,1fr)}}
 </style>
 </helmet>
 <div class="rvRoot" style="min-height:100vh">
@@ -195,7 +226,7 @@ header .tzMiP span{opacity:.75}
 <div class="tzDD"><a class="tz tzP on" href="rent-the-gear.html" aria-haspopup="true" aria-expanded="false" aria-controls="rtgMenu"><span class="tzL">RENT THE GEAR<svg class="tzChev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg></span><span class="tzS">Frames, balls, services.</span></a><div class="tzMenu" id="rtgMenu" role="menu" aria-label="Rent the gear"><a class="tzMi on" role="menuitem" href="rackets.html" aria-current="page">RACKETS</a><a class="tzMi" role="menuitem" href="gear.html">GEAR</a><a class="tzMi" role="menuitem" href="barkada-bundle.html">BARKADA BUNDLE</a><a class="tzMi tzMiP" role="menuitem" href="hitting-partner.html">HITTING PARTNER <span>FROM ₱200</span></a></div></div>
 <a class="tz" href="coaching.html"><span class="tzL">COACHING</span><span class="tzS">Learn from a coach</span></a>
 <a class="tz" href="our-story.html"><span class="tzL">OUR STORY</span><span class="tzS">Since 1999</span></a>
-<a class="tz" href="membership.html"><span class="tzL">MEMBERSHIP</span><span class="tzS">Join the barkada</span></a><a class="tz" href="court-book.html"><span class="tzL">COURT BOOK</span><span class="tzS">2027 season</span></a>
+<a class="tz" href="membership.html"><span class="tzL">MEMBERSHIP</span><span class="tzS">Season 01 · 2027</span></a><a class="tz" href="court-book.html"><span class="tzL">COURT BOOK</span><span class="tzS">2027 season</span></a>
 </nav>
 <span class="hdrEnd" aria-hidden="true"></span>
 </div>
@@ -206,16 +237,17 @@ header .tzMiP span{opacity:.75}
 <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px">
 <div style="display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap">
 <div>
-<span class="m" style="color:#C25B33">FULL RACKET LIST · 24 FRAMES</span>
+<span class="m" style="color:#C25B33">FULL RACKET LIST · 24 FRAMES · DAILY RENTAL</span>
 <h1 class="d" style="font-size:clamp(64px,10vw,160px);margin-top:14px;color:#12382E">THE RACKET LIST.</h1>
 </div>
 </div>
 <p class="serif" style="font-style:italic;font-weight:500;font-size:34px;line-height:1.2;max-width:20ch;color:#12382E">“Pick the one that feels right in your hand. Swap it next time.”</p>
 </div>
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:40px">
-<a class="cta lvlBtn" href="#beginner">BEGINNER · ₱180 →</a>
-<a class="cta lvlBtn" href="#intermediate">INTERMEDIATE · ₱200 →</a>
-<a class="cta lvlBtn" href="#advanced">ADVANCED · ₱240 →</a>
+<a class="cta lvlBtn" href="#beginner">BEGINNER · ₱180 / DAY →</a>
+<a class="cta lvlBtn" href="#intermediate">INTERMEDIATE · ₱200 / DAY →</a>
+<a class="cta lvlBtn" href="#advanced">ADVANCED · ₱240 / DAY →</a>
+<a class="cta lvlBtn lvlSeason" href="#seasonal">MEMBERS · SEASONAL RENTAL →</a>
 </div>
 </section>
 
@@ -224,7 +256,7 @@ header .tzMiP span{opacity:.75}
 <div class="wrap">
 <div class="lvl" style="border-bottom:1px solid #12382E">
 <div><span class="m" style="color:#C25B33">LEVEL 01 · 7 FRAMES</span><h2 class="d" style="font-size:clamp(44px,11vw,72px);margin-top:10px;color:#12382E">BEGINNER</h2></div>
-<div style="text-align:right"><div class="d" style="font-size:64px;color:#12382E">₱180</div><span class="m">PER DAY · CASE + 5 BALLS</span></div>
+<div style="text-align:right"><div class="d" style="font-size:64px;color:#12382E">₱180</div><span class="m">PER DAY · CASE + 5 BALLS</span><a class="m lvlSeasonNote" href="#seasonal">MEMBERS · ESSENTIAL · ₱200 / SEASON</a></div>
 </div>
 <div class="grid">
 <sc-for list="{{beginner}}" as="r" hint-placeholder-count="6">
@@ -243,7 +275,7 @@ header .tzMiP span{opacity:.75}
 <div class="wrap">
 <div class="lvl" style="border-bottom:1px solid rgba(18,56,46,0.35)">
 <div><span class="m" style="color:#C25B33">LEVEL 02 · 9 FRAMES</span><h2 class="d" style="font-size:clamp(44px,11vw,72px);margin-top:10px">INTERMEDIATE</h2></div>
-<div style="text-align:right"><div class="d" style="font-size:64px;color:#12382E">₱200</div><span class="m">PER DAY · CASE + 5 BALLS</span></div>
+<div style="text-align:right"><div class="d" style="font-size:64px;color:#12382E">₱200</div><span class="m">PER DAY · CASE + 5 BALLS</span><a class="m lvlSeasonNote" href="#seasonal">MEMBERS · PERFORMANCE · ₱300 / SEASON</a></div>
 </div>
 <div class="grid">
 <sc-for list="{{intermediate}}" as="r" hint-placeholder-count="7">
@@ -262,7 +294,7 @@ header .tzMiP span{opacity:.75}
 <div class="wrap">
 <div class="lvl" style="border-bottom:1px solid rgba(239,232,220,0.4)">
 <div><span class="m" style="color:#EFE8DC">LEVEL 03 · 8 FRAMES</span><h2 class="d" style="font-size:clamp(44px,11vw,72px);margin-top:10px">ADVANCED</h2></div>
-<div style="text-align:right"><div class="d" style="font-size:64px;color:#A9C24B">₱240</div><span class="m">PER DAY · CASE + 5 BALLS</span></div>
+<div style="text-align:right"><div class="d" style="font-size:64px;color:#A9C24B">₱240</div><span class="m">PER DAY · CASE + 5 BALLS</span><a class="m lvlSeasonNote" href="#seasonal">MEMBERS · ELITE · ₱400 / SEASON</a></div>
 </div>
 <div class="grid">
 <sc-for list="{{advanced}}" as="r" hint-placeholder-count="7">
@@ -276,11 +308,34 @@ header .tzMiP span{opacity:.75}
 </div>
 </section>
 
+<!-- SEASONAL MEMBER RENTAL (members only; see membership.html#racket-rental) -->
+<section id="seasonal" class="rsSec" aria-labelledby="rsT">
+<div class="wrap">
+<div class="rsBar"><span class="m">SEASONAL MEMBER RACKET RENTAL</span><span class="m" style="color:#C25B33">SEASON 01 · JAN 3 – APR 30, 2027</span></div>
+<div class="rsHead">
+<h2 class="d" id="rsT">YOUR RACKET.<br>YOUR SEASON.<br>YOUR GAME.</h2>
+<div><p class="serif rsLead">From your first swing to your next competitive match, enjoy exclusive seasonal racket rental privileges as a Deuce&amp;Co.PH member.</p>
+<p class="rsSub">One fee for the whole season: borrow a racket for every game and return it after each one. For active members only. An optional add-on to the ₱800 Deuce&amp;Co.PH Membership, separate from the daily rentals above.</p></div>
+</div>
+<div class="rsCards">
+<a class="rsCard" href="membership.html?racket=essential#apply"><span class="m rsLvl">BEGINNER</span><span class="d rsCat">ESSENTIAL</span><span class="d rsFee">₱200<small> / SEASON</small></span><span class="m rsPk">WITH MEMBERSHIP · ₱1,000</span><span class="m rsGo">APPLY WITH ESSENTIAL →</span></a>
+<a class="rsCard" href="membership.html?racket=performance#apply"><span class="m rsLvl">INTERMEDIATE</span><span class="d rsCat">PERFORMANCE</span><span class="d rsFee">₱300<small> / SEASON</small></span><span class="m rsPk">WITH MEMBERSHIP · ₱1,100</span><span class="m rsGo">APPLY WITH PERFORMANCE →</span></a>
+<a class="rsCard rsDark" href="membership.html?racket=elite#apply"><span class="m rsLvl">ADVANCED</span><span class="d rsCat">ELITE</span><span class="d rsFee">₱400<small> / SEASON</small></span><span class="m rsPk">WITH MEMBERSHIP · ₱1,200</span><span class="m rsGo">APPLY WITH ELITE →</span></a>
+</div>
+<div class="rsCmp">
+<div><span class="m rsK">SEASONAL MEMBER RENTAL</span><p>Members only · one-time fee for the season · one racket per member · subject to inventory availability · borrowed for each game and returned after every game · damage, loss and maintenance terms confirmed before the first game · no complimentary racket with membership.</p></div>
+<div><span class="m rsK">STANDARD DAILY RENTAL</span><p>Open to everyone · ₱180, ₱200 or ₱240 per day by level · case and 5 balls · book by DM below.</p></div>
+</div>
+<p class="rsMore"><a href="membership.html#racket-rental">HOW SEASONAL RENTAL WORKS →</a></p>
+</div>
+</section>
+
 <!-- CTA -->
 <section style="padding:88px 0">
 <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px">
 <div>
-<h2 class="d" style="font-size:clamp(48px,6vw,88px);color:#12382E">FOUND YOUR FRAME?</h2>
+<span class="m" style="color:#C25B33">STANDARD DAILY RENTAL · OPEN TO EVERYONE</span>
+<h2 class="d" style="font-size:clamp(48px,6vw,88px);color:#12382E;margin-top:12px">FOUND YOUR FRAME?</h2>
 <p style="margin-top:18px;font-size:18px;line-height:1.55;max-width:44ch">Send the racket number and your date by DM. ₱200 refundable deposit for rentals of 2 days or more.</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -302,7 +357,7 @@ header .tzMiP span{opacity:.75}
 </div>
 <div>
 <div class="m ftLab">THE CLUB</div>
-<p class="ftTxt"><a class="ftLink" href="rackets.html">Rackets</a> · <a class="ftLink" href="gear.html">Gear</a> · <a class="ftLink" href="barkada-bundle.html">Barkada Bundle</a> · <a class="ftLink" href="hitting-partner.html">Hitting partner · from ₱200</a> · <a class="ftLink" href="coaching.html">Coaching</a> · <a class="ftLink" href="membership.html">Membership</a> · <a class="ftLink" href="court-book.html">2027 court book</a> · <a class="ftLink" href="review.html">Leave a review</a></p>
+<p class="ftTxt"><a class="ftLink" href="rackets.html">Rackets</a> · <a class="ftLink" href="gear.html">Gear</a> · <a class="ftLink" href="barkada-bundle.html">Barkada Bundle</a> · <a class="ftLink" href="hitting-partner.html">Hitting partner · from ₱200</a> · <a class="ftLink" href="coaching.html">Coaching</a> · <a class="ftLink" href="membership.html">Membership · ₱800 / season</a> · <a class="ftLink" href="court-book.html">2027 court book</a> · <a class="ftLink" href="review.html">Leave a review</a></p>
 </div>
 </div>
 <div class="ftBase"><span class="m ftLab">© 2026 DEUCE&amp;CO.PH</span></div>
@@ -312,7 +367,7 @@ header .tzMiP span{opacity:.75}
 <div class="mLayer" onClick="{{ mBackdrop }}">
 <div class="mBox" role="dialog" aria-modal="true" aria-labelledby="m-title">
 <button type="button" class="mX" aria-label="Close" onClick="{{ mClose }}">×</button>
-<span class="m mEyebrow">INQUIRE ABOUT</span>
+<span class="m mEyebrow">INQUIRE ABOUT · DAILY RENTAL</span>
 <h2 id="m-title" class="d mTitle">{{ mTitle }}</h2>
 <div class="mFields">
 <div class="mField"><span class="m mLab">ITEM</span><div class="mIn mItem">{{ mTitle }}</div></div>
@@ -326,6 +381,7 @@ header .tzMiP span{opacity:.75}
 <p class="mMsg" aria-live="polite">{{ mMessage }}</p>
 <sc-if value="{{ mRaw }}" hint-placeholder-val="{{ false }}"><textarea class="mRaw" readonly="" aria-label="Message to copy">{{ mMessage }}</textarea></sc-if>
 <button type="button" class="mCopy" onClick="{{ mCopy }}">{{ mCopyLabel }}</button>
+<p class="mSeason">Member? Borrow a racket for every game of the season instead. <a href="membership.html#racket-rental">See seasonal rental →</a></p>
 <div class="mSend">
 <a class="mBtn" href="{{ mFbHref }}" target="_blank" rel="noopener" onClick="{{ mCopyQuiet }}">MESSAGE ON MESSENGER →</a>
 <a class="mBtn" href="{{ mIgHref }}" target="_blank" rel="noopener" onClick="{{ mCopyQuiet }}">MESSAGE ON INSTAGRAM →</a>
